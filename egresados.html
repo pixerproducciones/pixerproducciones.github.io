@@ -15,7 +15,6 @@
   <script type="module" src="app.js"></script>
 </head>
 <body>
-
   <!-- BARRA SUPERIOR PROMOCIONAL UNIFICADA -->
   <aside class="promo-topbar" aria-label="Promos vigentes">
     <div class="container promo-topbar__viewport">
@@ -24,37 +23,45 @@
         <p class="promo-topbar__text">
           💳 <strong>HASTA 6 CUOTAS</strong> <span class="promo-sep">•</span>
           🔒 <strong>CONGELAMOS PRECIO 7 MESES</strong> <span class="promo-sep">•</span>
-          🔥 <strong>MEJORAMOS CUALQUIER PRESUPUESTO</strong>
+          🔥 <strong>MEJORAMOS CUALQUIER PRESUPUESTO</strong> <span class="promo-sep">•</span>
+          📸 <strong>FOTOGRAFÍA Y VIDEO PARA EVENTOS</strong>
         </p>
         <a href="#mejoramos-presupuesto" class="promo-topbar__cta">Ver beneficio →</a>
       </div>
     </div>
   </aside>
 
-  <!-- HEADER -->
-  <header class="site-header">
+  <!-- HEADER HORIZONTAL -->
+  <header class="site-header is-wide">
     <div class="container site-header__inner">
       <a href="index.html" class="brand-link" aria-label="PIXER Producciones - Volver al Inicio">
         <img src="assets/brand/logo_alt.png" alt="PIXER Producciones" class="brand-logo-nav" width="180" height="58">
       </a>
-      <nav class="main-nav" aria-label="Navegación módulo egresados">
-        <ul class="main-nav__list">
-          <li><a href="index.html">← Inicio</a></li>
-          <li><a href="15-anos.html">15 Años</a></li>
-          <li><a href="bodas.html">Bodas</a></li>
-          <li><a href="egresados.html" class="nav-pill-link">Egresos y Recibidas</a></li>
-          <li><a href="modelaje.html">Modelaje</a></li>
-          <li><a href="infantil.html">Infantil</a></li>
-          <li><a href="bautismos.html">Bautismos</a></li>
-          <li class="is-staged-hidden" hidden><a href="fotografia-deportiva.html">Fotografía Deportiva</a></li>
+      <nav class="main-nav" aria-label="Navegación principal">
+        <button
+          class="menu-button"
+          type="button"
+          popovertarget="site-menu"
+          popovertargetaction="toggle"
+          aria-controls="site-menu"
+        >
+          <span aria-hidden="true">☰</span>
+          <span>Menú</span>
+        </button>
+        <ul id="site-menu" class="main-nav__list">
+          <li><a href="index.html#quienes-somos">Quiénes Somos</a></li>
+          <li><a href="index.html#portfolio-categorias">Portfolio y Servicios</a></li>
+          <li><a href="index.html#proceso-trabajo">Cómo Trabajamos</a></li>
+          <li><a href="index.html#combos">Combos</a></li>
+          <li><a href="#mejoramos-presupuesto" class="nav-highlight">Mejoramos Presupuestos</a></li>
         </ul>
       </nav>
       <div class="site-header__actions">
-        <button type="button" class="btn btn--ghost-yellow js-open-meeting-modal" data-context="Egresados / Recibida">
+        <button type="button" class="btn btn--ghost-yellow js-open-meeting-modal" data-context="Header">
           Agendar llamada
         </button>
-        <button type="button" class="btn btn--yellow js-open-wa-widget" data-wa-preset="Hola! Quiero cotizar un presupuesto de Egresos / Recibida (secundaria o universitaria).">
-          Cotizar Egreso
+        <button type="button" class="btn btn--yellow js-open-wa-widget" data-wa-preset="Hola, necesito asesoramiento para un evento">
+          Cotizar por WhatsApp
         </button>
       </div>
     </div>
@@ -255,22 +262,21 @@
           <h2 class="section-title">Preguntas frecuentes sobre <span class="text-yellow">Egresos y Recibidas</span></h2>
         </div>
         <div class="faq-list">
-          <details name="faq-egresos-landing" open>
+          <details open>
             <summary>1. ¿Cubren tanto egresos y recibidas secundarias como universitarias?</summary>
             <p>Sí. Realizamos coberturas completas tanto para colegios secundarios (último día, recibidas secundarias, acto de colación y fiesta de gala de egresados) como para recibidas universitarias y fiestas de graduación.</p>
           </details>
-          <details name="faq-egresos-landing">
+          <details open>
             <summary>2. ¿Cómo organizan las fotografías familiares e individuales durante la fiesta de egresados?</summary>
             <p>Coordinamos un esquema ágil durante la previa y el inicio de la noche para que cada egresado tenga sus retratos individuales, con su familia y con sus amigos sin demorar la cena, dedicando luego toda la cobertura a la bajada, el vals y la pista.</p>
           </details>
-          <details name="faq-egresos-landing">
+          <details open>
             <summary>3. ¿Tienen cuotas, congelamiento de precio para cursos y mejoran presupuestos?</summary>
             <p>Sí. Contamos con hasta 6 cuotas, congelamos el precio por un plazo de 7 meses ideal para organizar pagos grupales o familiares, y mejoramos cualquier presupuesto.</p>
           </details>
         </div>
       </div>
     </section>
-
     <!-- CIERRE MEJORAMOS CUALQUIER PRESUPUESTO -->
     <section id="mejoramos-presupuesto" class="price-match-section">
       <div class="container">
@@ -278,56 +284,52 @@
           <div class="price-match-box__content">
             <span class="pill pill--black">PROMOS VIGENTES • PIXER PRODUCCIONES</span>
             <h2>Hasta 6 cuotas • Congelamos precio 7 meses • Mejoramos cualquier presupuesto</h2>
-            <p>Mejoramos cualquier presupuesto en todos nuestros servicios. Mándennos por WhatsApp qué les ofrecieron o agenden una llamada de 10 minutos.</p>
+            <p>Fotografía y video para eventos en todos nuestros servicios. Escribinos directo por WhatsApp para asesorarte a medida.</p>
           </div>
           <div class="price-match-box__actions">
-            <button type="button" class="btn btn--black btn--lg js-open-wa-widget" data-wa-preset="Hola! Tenemos un presupuesto y queremos saber cómo lo pueden mejorar.">
-              🔥 Mejorar cualquier presupuesto
-            </button>
+            <a
+              href="https://wa.me/5493512712104?text=Hola%2C%20necesito%20asesoramiento%20para%20un%20evento"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn--black btn--lg"
+            >
+              💬 Consultar asesoramiento para tu evento
+            </a>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- MINI CUADRADITO PRE-WHATSAPP FLOTANTE -->
-  <aside class="wa-floating" aria-label="Chat rápido de WhatsApp">
+  <!-- MINI FORMULARIO DE WHATSAPP ESTILO PERFIL REAL -->
+  <aside class="wa-floating" aria-label="Chat directo de WhatsApp">
     <div class="wa-mini-card" id="wa-interactive-panel">
       <header class="wa-mini-card__header">
         <div class="wa-mini-card__agent">
-          <span class="wa-status-dot" aria-hidden="true"></span>
+          <img src="assets/brand/favicon.png" alt="Logo Pixer" class="wa-profile-avatar" width="36" height="36">
           <div>
-            <strong>PIXER • Egresos y Recibidas</strong>
-            <span>En línea • Respuesta inmediata</span>
+            <strong>Pixer</strong>
+            <span>Fotografía y video para eventos</span>
           </div>
         </div>
-        <button type="button" class="wa-mini-card__close" id="wa-panel-close" aria-label="Minimizar chat">✕</button>
+        <button type="button" class="wa-mini-card__close" id="wa-panel-close" aria-label="Minimizar ventana de WhatsApp">✕</button>
       </header>
 
       <div class="wa-mini-card__body">
-        <div class="wa-bubble-incoming">
-          ¡Hola! 👋 Enviá tu mensaje directo para cotizar Egresos o Recibidas (Secundaria o Universitaria):
-        </div>
-
-        <div class="wa-preset-chips">
-          <button type="button" class="wa-chip is-selected" data-chip-msg="Hola! Quiero cotizar un presupuesto de Egresos / Recibida (secundaria o universitaria).">Egresos / Recibidas</button>
-          <button type="button" class="wa-chip" data-chip-msg="Hola! Tenemos un presupuesto y queremos que nos lo mejoren.">Mejorar presupuesto</button>
-          <button type="button" class="wa-chip" data-chip-msg="Hola! Quiero consultar por las hasta 6 cuotas y congelamiento de precio 7 meses.">6 cuotas / Congelar precio</button>
-        </div>
-
         <form id="wa-mini-form" class="wa-mini-form">
-          <label for="wa-custom-input" class="sr-only">Tu mensaje para WhatsApp</label>
-          <textarea id="wa-custom-input" rows="2" class="wa-mini-input">Hola! Quiero cotizar un presupuesto de Egresos / Recibida (secundaria o universitaria).</textarea>
+          <label for="wa-custom-input" class="sr-only">Mensaje para WhatsApp</label>
+          <textarea id="wa-custom-input" rows="2" class="wa-mini-input">Hola, necesito asesoramiento para un evento</textarea>
           <button type="submit" class="wa-mini-send">
-            Enviar a WhatsApp ➤
+            Enviar
           </button>
         </form>
       </div>
     </div>
 
     <button type="button" class="wa-fab" id="wa-fab-toggle" aria-expanded="true" aria-controls="wa-interactive-panel">
-      <span class="wa-fab__icon" aria-hidden="true">💬</span>
-      <span class="wa-fab__label">Quiero cotizar Egresos / Recibida</span>
+      <img src="assets/brand/favicon.png" alt="" class="wa-fab__avatar" width="30" height="30">
+      <span class="wa-fab__dot" aria-hidden="true"></span>
+      <span class="wa-fab__label">Pixer • WhatsApp</span>
     </button>
   </aside>
 

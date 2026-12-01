@@ -1,6 +1,11 @@
 /**
- * PIXER Producciones — Lógica de Módulos, Mini Cuadradito Pre-WhatsApp y Google Ads Routing
+ * PIXER Producciones — Navegación Horizontal Adaptativa, Portfolio Integrado y Mini WhatsApp
  */
+
+// Polyfill condicional obligatorio si el navegador aún no soporta Popover API nativa
+if (!Object.hasOwn(HTMLElement.prototype, 'popover')) {
+  import('https://unpkg.com/@oddbird/popover-polyfill@latest/dist/popover.min.js');
+}
 
 const PIXER_CONFIG = {
   whatsappNumber: '5493512712104',
@@ -14,7 +19,69 @@ function buildWhatsAppUrl(message) {
 }
 
 /* ==========================================================================
-   1. SISTEMA DE SUB-MÓDULOS POR CATEGORÍA + ROUTING PARA GOOGLE ADS
+   0. NAVEGACIÓN HORIZONTAL ADAPTATIVA (UNA SOLA FILA EN ESCRITORIO / POPOVER EN MÓVIL)
+   ========================================================================== */
+const siteHeader = document.querySelector('.site-header');
+const siteHeaderInner = document.querySelector('.site-header__inner');
+const siteMenu = document.getElementById('site-menu');
+
+if (siteHeader && siteHeaderInner && siteMenu) {
+  let lastCollapsedHeaderWidth = 0;
+
+  const syncHeaderLayout = () => {
+    const currentlyWide = siteHeader.classList.contains('is-wide');
+    const currentWidth = siteHeaderInner.clientWidth;
+
+    if (!currentlyWide && currentWidth <= lastCollapsedHeaderWidth && lastCollapsedHeaderWidth !== 0) {
+      return;
+    }
+
+    const wasOpen = !currentlyWide && siteMenu.matches(':popover-open');
+
+    siteHeader.classList.add('is-measuring', 'is-wide');
+    siteMenu.removeAttribute('popover');
+
+    const fitsInline = siteHeaderInner.scrollWidth <= siteHeaderInner.clientWidth;
+
+    if (fitsInline) {
+      lastCollapsedHeaderWidth = 0;
+    } else {
+      siteHeader.classList.remove('is-wide');
+      siteMenu.setAttribute('popover', 'auto');
+      lastCollapsedHeaderWidth = currentWidth;
+      if (wasOpen) {
+        try {
+          siteMenu.showPopover();
+        } catch {
+          // Ignorar si aún no está listo
+        }
+      }
+    }
+
+    requestAnimationFrame(() => {
+      siteHeader.classList.remove('is-measuring');
+    });
+  };
+
+  const navResizeObserver = new ResizeObserver(() => {
+    syncHeaderLayout();
+  });
+  navResizeObserver.observe(siteHeaderInner);
+  navResizeObserver.observe(siteMenu);
+  syncHeaderLayout();
+
+  // Cerrar el menú móvil al tocar cualquier enlace interno
+  for (const navLink of siteMenu.querySelectorAll('a')) {
+    navLink.addEventListener('click', () => {
+      if (!siteHeader.classList.contains('is-wide') && siteMenu.matches(':popover-open')) {
+        siteMenu.hidePopover();
+      }
+    });
+  }
+}
+
+/* ==========================================================================
+   1. SISTEMA DE CATEGORÍAS INTEGRADO EN PORTFOLIO Y SERVICIOS
    ========================================================================== */
 const tabs = Array.from(document.querySelectorAll('[role="tab"]:not(.is-staged-hidden)'));
 const panels = Array.from(document.querySelectorAll('[role="tabpanel"]:not(.is-staged-hidden)'));
@@ -125,7 +192,7 @@ for (const link of document.querySelectorAll('[data-jump-tab]')) {
   });
 }
 
-// Soporte de parámetros URL para campañas de Google Ads
+// Soporte de parámetros URL para campañas de Google Ads (?modulo=15-anos, etc.)
 const urlParams = new URLSearchParams(window.location.search);
 const requestedModule = urlParams.get('modulo') || window.location.hash.replace('#', '');
 const moduleMap = {
@@ -144,11 +211,10 @@ if (requestedModule && moduleMap[requestedModule]) {
 }
 
 /* ==========================================================================
-   2. MINI CUADRADITO PRE-WHATSAPP
+   2. MINI FORMULARIO DE WHATSAPP (ADAPTADO A COMPU Y CELULAR)
    ========================================================================== */
 const waPanelClose = document.getElementById('wa-panel-close');
 const waMiniForm = document.getElementById('wa-mini-form');
-const waChips = Array.from(document.querySelectorAll('.wa-chip'));
 
 function toggleWaPanel(forceState) {
   if (!waPanel || !waFabToggle) return;
@@ -157,28 +223,24 @@ function toggleWaPanel(forceState) {
   waFabToggle.setAttribute('aria-expanded', String(shouldOpen));
 }
 
+// En celular inicia compacto como botón para no tapar las fotos; en escritorio queda visible y discreto
+if (waPanel && waFabToggle && window.matchMedia('(max-width: 768px)').matches) {
+  toggleWaPanel(false);
+}
+
 waFabToggle?.addEventListener('click', () => toggleWaPanel());
 waPanelClose?.addEventListener('click', () => toggleWaPanel(false));
 
-for (const chip of waChips) {
-  chip.addEventListener('click', () => {
-    for (const c of waChips) c.classList.toggle('is-selected', c === chip);
-    if (chip.dataset.chipMsg) {
-      setWaPresetMessage(chip.dataset.chipMsg);
-    }
-  });
-}
-
 for (const btn of document.querySelectorAll('.js-open-wa-widget')) {
   btn.addEventListener('click', () => {
-    const preset = btn.dataset.waPreset || 'Hola! Quiero cotizar un presupuesto para mi evento.';
+    const preset = btn.dataset.waPreset || 'Hola, necesito asesoramiento para un evento';
     setWaPresetMessage(preset, { openCard: true });
   });
 }
 
 waMiniForm?.addEventListener('submit', (event) => {
   event.preventDefault();
-  const msg = waCustomInput?.value || 'Hola! Quiero cotizar un presupuesto para mi evento.';
+  const msg = waCustomInput?.value || 'Hola, necesito asesoramiento para un evento';
   window.open(buildWhatsAppUrl(msg), '_blank', 'noopener,noreferrer');
 });
 
@@ -200,7 +262,7 @@ for (const trigger of document.querySelectorAll('.js-open-meeting-modal')) {
       else if (ctx.includes('Infantil')) eventTypeSelect.value = 'Infantil / Cumpleaños';
       else if (ctx.includes('Bautismo')) eventTypeSelect.value = 'Bautismo / Comunión';
       else if (ctx.includes('Deportiva')) eventTypeSelect.value = 'Fotografía Deportiva';
-      else if (ctx.includes('presupuesto')) eventTypeSelect.value = 'Mejorar un presupuesto';
+      else if (ctx.includes('presupuesto')) eventTypeSelect.value = 'Asesoramiento / Presupuesto';
     }
     meetingDialog?.showModal();
   });
@@ -215,8 +277,8 @@ meetingForm?.addEventListener('submit', (event) => {
   const pref = formData.get('pref') || 'Llamada por WhatsApp';
 
   const message =
-    `Hola PIXER Producciones! Soy ${name}. ` +
-    `Quiero coordinar una ${pref} para consultar por ${eventType} (${city}).`;
+    `Hola Pixer! Soy ${name}. ` +
+    `Quiero coordinar una ${pref} para pedir asesoramiento sobre ${eventType} (${city}).`;
 
   meetingDialog?.close('confirm');
   window.open(buildWhatsAppUrl(message), '_blank', 'noopener,noreferrer');

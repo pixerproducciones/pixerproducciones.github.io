@@ -24,27 +24,37 @@
         <p class="promo-topbar__text" id="promo-bar-text">
           💳 <strong>HASTA 6 CUOTAS</strong> <span class="promo-sep">•</span>
           🔒 <strong>CONGELAMOS PRECIO 7 MESES</strong> <span class="promo-sep">•</span>
-          🔥 <strong>MEJORAMOS CUALQUIER PRESUPUESTO</strong>
+          🔥 <strong>MEJORAMOS CUALQUIER PRESUPUESTO</strong> <span class="promo-sep">•</span>
+          📸 <strong>FOTOGRAFÍA Y VIDEO PARA EVENTOS</strong>
         </p>
         <a href="#mejoramos-presupuesto" class="promo-topbar__cta">Ver beneficio →</a>
       </div>
     </div>
   </aside>
 
-  <!-- HEADER PRINCIPAL STICKY -->
-  <header class="site-header">
+  <!-- HEADER PRINCIPAL STICKY HORIZONTAL -->
+  <header class="site-header is-wide">
     <div class="container site-header__inner">
       <a href="#inicio" class="brand-link" aria-label="PIXER Producciones - Inicio">
         <img src="assets/brand/logo_alt.png" alt="PIXER Producciones" class="brand-logo-nav" width="180" height="58">
       </a>
       <nav class="main-nav" aria-label="Navegación principal">
-        <ul class="main-nav__list">
+        <button
+          class="menu-button"
+          type="button"
+          popovertarget="site-menu"
+          popovertargetaction="toggle"
+          aria-controls="site-menu"
+        >
+          <span aria-hidden="true">☰</span>
+          <span>Menú</span>
+        </button>
+        <ul id="site-menu" class="main-nav__list">
           <li><a href="#quienes-somos">Quiénes Somos</a></li>
-          <li><a href="#portfolio-categorias">Servicios y Galerías</a></li>
-          <li><a href="15-anos.html" class="nav-pill-link">15 Años</a></li>
+          <li><a href="#portfolio-categorias">Portfolio y Servicios</a></li>
           <li><a href="#proceso-trabajo">Cómo Trabajamos</a></li>
           <li><a href="#combos">Combos</a></li>
-          <li><a href="#mejoramos-presupuesto" class="nav-highlight">Promos Vigentes</a></li>
+          <li><a href="#mejoramos-presupuesto" class="nav-highlight">Mejoramos Presupuestos</a></li>
           <li class="is-staged-hidden" hidden><a href="fotografia-deportiva.html">Fotografía Deportiva</a></li>
         </ul>
       </nav>
@@ -52,7 +62,7 @@
         <button type="button" class="btn btn--ghost-yellow js-open-meeting-modal" data-context="Header">
           Agendar llamada
         </button>
-        <button type="button" class="btn btn--yellow js-open-wa-widget" data-wa-preset="Hola! Quiero cotizar un presupuesto de 15 años.">
+        <button type="button" class="btn btn--yellow js-open-wa-widget" data-wa-preset="Hola, necesito asesoramiento para un evento">
           Cotizar por WhatsApp
         </button>
       </div>
@@ -65,7 +75,7 @@
       <div class="container hero-grid">
         <div class="hero-content">
           <div class="hero-badges">
-            <span class="pill pill--yellow">📸 Fotografía y Video Profesional</span>
+            <span class="pill pill--yellow">📸 Fotografía y Video para Eventos</span>
             <span class="pill pill--gold" aria-label="Calificación 5.0 estrellas">★★★★★ 5.0 Calidad Garantizada</span>
           </div>
 
@@ -74,11 +84,11 @@
           </div>
 
           <h1 id="hero-title" class="hero-title">
-            Capturamos la emoción real de tu evento. <span class="text-yellow">Sin poses forzadas.</span>
+            Capturamos la <span class="text-yellow">emoción real</span> de tu evento
           </h1>
 
           <p class="hero-subtitle">
-            Fotografía y filmmaking profesional para <strong>15 Años, Bodas, Egresados y Recibidas Secundarias y Universitarias, Modelaje, Infantil y Bautismos</strong>. Combinamos estética editorial de alto impacto con una planificación paso a paso para que disfrutes cada minuto con total tranquilidad.
+            Fotografía y video profesional para <strong>15 Años, Bodas, Egresos y Recibidas Secundarias y Universitarias, Modelaje, Infantil y Bautismos</strong>. Combinamos estética de alta definición con una planificación paso a paso para que disfrutes cada minuto con total tranquilidad.
           </p>
 
           <!-- BLOQUE BENEFICIOS Y MEJORAMOS CUALQUIER PRESUPUESTO -->
@@ -86,14 +96,14 @@
             <div class="price-match-banner__icon" aria-hidden="true">⚡</div>
             <div class="price-match-banner__body">
               <strong>HASTA 6 CUOTAS • CONGELAMOS PRECIO 7 MESES • MEJORAMOS CUALQUIER PRESUPUESTO</strong>
-              <p>¿Ya tenés una cotización de otro estudio o fotógrafo? Envianos tu presupuesto por WhatsApp y mejoramos cualquier presupuesto en todos nuestros servicios manteniendo calidad premium.</p>
+              <p>Fotografía y video para eventos con promos vigentes en todos nuestros servicios. Escribinos para recibir asesoramiento o mejorar cualquier presupuesto manteniendo calidad premium.</p>
             </div>
           </div>
 
           <!-- DOBLE CTA DE CONVERSIÓN -->
           <div class="hero-ctas">
-            <button type="button" class="btn btn--yellow btn--lg js-open-wa-widget" data-wa-preset="Hola! Quiero cotizar un presupuesto de 15 años.">
-              <span aria-hidden="true">💬</span> Cotizar mi evento por WhatsApp
+            <button type="button" class="btn btn--yellow btn--lg js-open-wa-widget" data-wa-preset="Hola, necesito asesoramiento para un evento">
+              <span aria-hidden="true">💬</span> Consultar asesoramiento por WhatsApp
             </button>
             <button type="button" class="btn btn--outline-white btn--lg js-open-meeting-modal" data-context="Hero Principal">
               <span aria-hidden="true">📅</span> Agendar reunión o llamada (10 min)
@@ -220,57 +230,39 @@
           </button>
         </div>
 
-        <!-- BARRA DE PESTAÑAS -->
+        <!-- BARRA DE PESTAÑAS INTEGRADA EN PORTFOLIO Y SERVICIOS -->
         <div class="tabs-container" id="modulo-detalle-categoria">
           <div class="tablist-scroller" focusgroup="tablist nomemory" role="tablist" aria-label="Categorías de fotografía">
-            <button type="button" role="tab" id="tab-15" aria-selected="true" focusgroupstart data-panel="panel-15" data-wa-text="Hola! Quiero cotizar un presupuesto de 15 años.">
+            <button type="button" role="tab" id="tab-15" aria-selected="true" focusgroupstart data-panel="panel-15" data-wa-text="Hola, necesito asesoramiento para un evento de 15 años">
               ✨ 15 Años
             </button>
-            <button type="button" role="tab" id="tab-bodas" aria-selected="false" data-panel="panel-bodas" data-wa-text="Hola! Quiero cotizar un presupuesto de Boda.">
+            <button type="button" role="tab" id="tab-bodas" aria-selected="false" data-panel="panel-bodas" data-wa-text="Hola, necesito asesoramiento para una Boda">
               💍 Bodas y Casamientos
             </button>
-            <button type="button" role="tab" id="tab-egresos" aria-selected="false" data-panel="panel-egresos" data-wa-text="Hola! Quiero cotizar un presupuesto de Egresos / Recibida (secundaria o universitaria).">
+            <button type="button" role="tab" id="tab-egresos" aria-selected="false" data-panel="panel-egresos" data-wa-text="Hola, necesito asesoramiento para Egresos / Recibida">
               🎓 Egresos y Recibidas
             </button>
-            <button type="button" role="tab" id="tab-modelaje" aria-selected="false" data-panel="panel-modelaje" data-wa-text="Hola! Quiero cotizar una sesión de Book / Modelaje.">
+            <button type="button" role="tab" id="tab-modelaje" aria-selected="false" data-panel="panel-modelaje" data-wa-text="Hola, necesito asesoramiento para una sesión de Book / Modelaje">
               📸 Modelaje y Books
             </button>
-            <button type="button" role="tab" id="tab-infantil" aria-selected="false" data-panel="panel-infantil" data-wa-text="Hola! Quiero cotizar la cobertura de un Cumpleaños Infantil.">
+            <button type="button" role="tab" id="tab-infantil" aria-selected="false" data-panel="panel-infantil" data-wa-text="Hola, necesito asesoramiento para un Cumpleaños Infantil">
               🎈 Infantil y Cumples
             </button>
-            <button type="button" role="tab" id="tab-bautismos" aria-selected="false" data-panel="panel-bautismos" data-wa-text="Hola! Quiero cotizar un presupuesto de Bautismo / Comunión.">
+            <button type="button" role="tab" id="tab-bautismos" aria-selected="false" data-panel="panel-bautismos" data-wa-text="Hola, necesito asesoramiento para Bautismo / Comunión">
               🕊️ Bautismos y Comunión
             </button>
-            <button type="button" role="tab" id="tab-deportiva" class="is-staged-hidden" hidden aria-selected="false" data-panel="panel-deportiva" data-wa-text="Hola! Quiero cotizar una cobertura de Fotografía Deportiva.">
+            <button type="button" role="tab" id="tab-deportiva" class="is-staged-hidden" hidden aria-selected="false" data-panel="panel-deportiva" data-wa-text="Hola, necesito asesoramiento para Fotografía Deportiva">
               🏆 Fotografía Deportiva
             </button>
           </div>
 
           <div class="tabpanels-stack">
             <!-- ==========================================================
-                 PANEL 1: 15 AÑOS (15 FOTOS HEGEMÓNICAS APARECEN PRIMERO)
+                 PANEL 1: 15 AÑOS (LAS 15 FOTOS APARECEN PRIMERO AL TOCAR EL CUADRADO)
                  ========================================================== -->
             <div role="tabpanel" id="panel-15" aria-labelledby="tab-15" tabindex="0">
               <div class="tabpanel-inner">
-                <div class="category-module-header">
-                  <div>
-                    <span class="pill pill--gold">COBERTURA INTEGRAL DE 15 AÑOS</span>
-                    <h3 class="category-module-title">Tus 15 años con tu propia esencia: un book de película y una noche donde todo está organizado para disfrutar</h3>
-                  </div>
-                  <div class="category-module-actions">
-                    <button type="button" class="btn btn--yellow js-open-wa-widget" data-wa-preset="Hola! Quiero cotizar un presupuesto de 15 años.">
-                      💬 Quiero cotizar un presupuesto de 15
-                    </button>
-                    <button type="button" class="btn btn--outline-white js-open-meeting-modal" data-context="15 Años">
-                      📅 Agendar reunión o llamada (10 min)
-                    </button>
-                    <a href="15-anos.html" class="btn btn--ghost-yellow">
-                      ↗ Abrir página exclusiva de 15 Años
-                    </a>
-                  </div>
-                </div>
-
-                <!-- GALERÍA UNIFORME DE 15 FOTOS (APARECE PRIMERO AL ENTRAR AL MÓDULO) -->
+                <!-- GALERÍA UNIFORME DE 15 FOTOS ARRIBA DE TODO -->
                 <div class="curated-gallery-block">
                   <div class="curated-gallery-header">
                     <h4>Fotos Seleccionadas: 15 Años (15 fotografías)</h4>
@@ -389,27 +381,42 @@
                   </div>
                 </div>
 
-                <!-- BLOQUE UNIFICADO -->
+                <!-- BLOQUE UNIFICADO DE 15 AÑOS -->
+                <div class="category-module-header">
+                  <div>
+                    <span class="pill pill--gold">COBERTURA INTEGRAL DE 15 AÑOS</span>
+                    <h3 class="category-module-title">Tus 15 años con tu propia esencia: un book de película y una noche donde todo está organizado para disfrutar</h3>
+                  </div>
+                  <div class="category-module-actions">
+                    <button type="button" class="btn btn--yellow js-open-wa-widget" data-wa-preset="Hola, necesito asesoramiento para un evento de 15 años">
+                      💬 Consultar asesoramiento de 15 Años
+                    </button>
+                    <button type="button" class="btn btn--outline-white js-open-meeting-modal" data-context="15 Años">
+                      📅 Agendar reunión o llamada (10 min)
+                    </button>
+                  </div>
+                </div>
+
                 <article class="unified-value-card">
                   <header class="unified-value-card__header">
                     <span class="eyebrow">NUESTRA FORMA DE TRABAJAR EN 15 AÑOS</span>
                     <h4>Naturalidad frente a la cámara y planificación paso a paso desde el primer día</h4>
                   </header>
                   <p class="unified-value-card__lead">
-                    Diseñamos una experiencia donde la protagonista se siente cómoda, auténtica y segura sin poses forzadas, mientras toda la organización del evento avanza con orden, puntualidad y respaldo profesional.
+                    Diseñamos una experiencia donde la protagonista se siente cómoda, auténtica y segura en cada toma, mientras toda la organización del evento avanza con orden, puntualidad y respaldo profesional.
                   </p>
                   <div class="unified-value-grid">
                     <div class="unified-value-item">
                       <strong>✨ Sesión Previa para entrar en confianza</strong>
-                      <p>Planificamos el Book exterior o nocturno en locaciones a elección con distintos cambios de vestuario, guía natural de poses y Plan B garantizado en caso de lluvia.</p>
+                      <p>Planificamos el Book exterior o nocturno en locaciones a elección con distintos cambios de vestuario, guía natural y Plan B garantizado en caso de lluvia.</p>
                     </div>
                     <div class="unified-value-item">
                       <strong>📲 Grupo de WhatsApp y cronograma claro</strong>
                       <p>Desde la reserva creamos un grupo exclusivo para coordinar horarios de preparación, previa en el salón, ingreso, ceremonia de velas, vals y momentos familiares sin estrés.</p>
                     </div>
                     <div class="unified-value-item">
-                      <strong>🎥 Cobertura de 20:00 a 03:00 hs con hasta 2 fotógrafos</strong>
-                      <p>Registramos la fiesta sin interrumpir el baile ni cortar la noche, con opción de video resumen, recopilación desde la infancia y saludos de familiares para proyectar en el salón.</p>
+                      <strong>🎥 Cobertura de 20:00 a 03:00 hs con foto y video</strong>
+                      <p>Registramos toda la noche con hasta 2 profesionales, video resumen musicalizado de hasta 15 minutos o película amplia con sonido ambiente según el combo elegido.</p>
                     </div>
                   </div>
                   <footer class="unified-value-card__footer">
@@ -417,19 +424,19 @@
                   </footer>
                 </article>
 
-                <!-- 3 PREGUNTAS FRECUENTES REALES DE 15 AÑOS -->
+                <!-- 3 PREGUNTAS FRECUENTES REALES DE 15 AÑOS (LAS 3 CON SUS RESPUESTAS VISIBLES) -->
                 <section class="category-faq" aria-label="Preguntas frecuentes sobre cobertura de 15 años">
                   <h4 class="category-faq__title">Preguntas frecuentes sobre 15 Años</h4>
                   <div class="faq-list">
-                    <details name="faq-15" open>
+                    <details open>
                       <summary>1. ¿Con cuánta anticipación se realiza el Book previo y qué pasa si llueve?</summary>
                       <p>El Book exterior se agenda entre 3 y 6 semanas antes de la fiesta para que las fotografías y el video personalizado lleguen editados y listos para proyectarse o exhibirse en el salón. Si el pronóstico anuncia lluvia, reprogramamos la fecha sin costo adicional o activamos una locación cubierta.</p>
                     </details>
-                    <details name="faq-15">
-                      <summary>2. ¿Qué incluye la cobertura durante la noche del evento y cuántos profesionales asisten?</summary>
-                      <p>Cubrimos de 20:00 a 03:00 hs comenzando con la sesión previa antes de que ingresen los invitados al salón, seguida por recepción, entrada, fotos con familiares, decoración, mesa dulce, ceremonia de velas, vals y toda la fiesta. Según el combo elegido, asisten 1 o 2 profesionales en simultáneo para fotografía y video.</p>
+                    <details open>
+                      <summary>2. ¿Qué incluye la cobertura durante la noche del evento y qué opciones de video tienen?</summary>
+                      <p>Cubrimos de 20:00 a 03:00 hs comenzando con la sesión previa antes de que ingresen los invitados al salón, recepción, entrada, fotos con familiares, decoración, mesa dulce, velas, vals y fiesta. En el Combo Premium incluimos un clip resumen musicalizado de hasta 15 minutos, y en el Combo Exclusivo un video amplio de toda la noche con sonido ambiente original.</p>
                     </details>
-                    <details name="faq-15">
+                    <details open>
                       <summary>3. ¿Qué facilidades de pago tienen y cómo se congela el presupuesto?</summary>
                       <p>Ofrecemos hasta 6 cuotas, congelamos el precio por un plazo de 7 meses desde la reserva y mejoramos cualquier presupuesto equivalente. Todo el material se entrega editado en alta resolución y sin marcas de agua por Google Drive.</p>
                     </details>
@@ -443,25 +450,7 @@
                  ========================================================== -->
             <div role="tabpanel" id="panel-bodas" aria-labelledby="tab-bodas" hidden="until-found">
               <div class="tabpanel-inner">
-                <div class="category-module-header">
-                  <div>
-                    <span class="pill pill--gold">COBERTURA DE BODAS Y CASAMIENTOS</span>
-                    <h3 class="category-module-title">Su casamiento, contado como realmente se sintió: emoción genuina, miradas cómplices y cero interrupciones</h3>
-                  </div>
-                  <div class="category-module-actions">
-                    <button type="button" class="btn btn--yellow js-open-wa-widget" data-wa-preset="Hola! Quiero cotizar un presupuesto de Boda.">
-                      💬 Quiero cotizar un presupuesto de Boda
-                    </button>
-                    <button type="button" class="btn btn--outline-white js-open-meeting-modal" data-context="Boda / Casamiento">
-                      📅 Agendar reunión o llamada (10 min)
-                    </button>
-                    <a href="bodas.html" class="btn btn--ghost-yellow">
-                      ↗ Abrir página exclusiva de Bodas
-                    </a>
-                  </div>
-                </div>
-
-                <!-- GALERÍA UNIFORME DE 12 FOTOS DE BODAS -->
+                <!-- GALERÍA UNIFORME DE 12 FOTOS DE BODAS ARRIBA DE TODO -->
                 <div class="curated-gallery-block">
                   <div class="curated-gallery-header">
                     <h4>Fotos Seleccionadas: Bodas y Casamientos (12 fotografías)</h4>
@@ -554,13 +543,28 @@
                   </div>
                 </div>
 
+                <div class="category-module-header">
+                  <div>
+                    <span class="pill pill--gold">COBERTURA DE BODAS Y CASAMIENTOS</span>
+                    <h3 class="category-module-title">Su casamiento, contado como realmente se sintió: emoción genuina, miradas cómplices y cero interrupciones</h3>
+                  </div>
+                  <div class="category-module-actions">
+                    <button type="button" class="btn btn--yellow js-open-wa-widget" data-wa-preset="Hola, necesito asesoramiento para una Boda">
+                      💬 Consultar asesoramiento de Boda
+                    </button>
+                    <button type="button" class="btn btn--outline-white js-open-meeting-modal" data-context="Boda / Casamiento">
+                      📅 Agendar reunión o llamada (10 min)
+                    </button>
+                  </div>
+                </div>
+
                 <article class="unified-value-card">
                   <header class="unified-value-card__header">
                     <span class="eyebrow">NUESTRA FORMA DE TRABAJAR EN BODAS</span>
                     <h4>Registro documental espontáneo con fotografía y video coordinados bajo una misma mirada</h4>
                   </header>
                   <p class="unified-value-card__lead">
-                    Acompañamos el ritmo real de la boda sin convertir el día en una producción rígida: resolvemos los retratos de pareja y fotos grupales en pocos minutos para que disfruten cada abrazo junto a sus invitados.
+                    Acompañamos el ritmo real de la boda con cercanía y fluidez: resolvemos los retratos de pareja y fotos grupales en pocos minutos para que disfruten cada abrazo junto a sus invitados.
                   </p>
                   <div class="unified-value-grid">
                     <div class="unified-value-item">
@@ -569,7 +573,7 @@
                     </div>
                     <div class="unified-value-item">
                       <strong>🎬 Equipo sincronizado (2 profesionales)</strong>
-                      <p>En nuestros Combos Premium y Exclusivo, fotografía y grabación trabajan en equipo para cubrir ángulos simultáneos sin superponerse en momentos clave.</p>
+                      <p>Fotografía y grabación trabajan en equipo para entregar resumen musicalizado de hasta 15 minutos o película amplia con sonido ambiente real según el combo elegido.</p>
                     </div>
                     <div class="unified-value-item">
                       <strong>💳 Facilidades y Precio Congelado</strong>
@@ -581,15 +585,15 @@
                 <section class="category-faq" aria-label="Preguntas frecuentes sobre bodas">
                   <h4 class="category-faq__title">Preguntas frecuentes sobre Bodas</h4>
                   <div class="faq-list">
-                    <details name="faq-bodas" open>
+                    <details open>
                       <summary>1. ¿Cubren ceremonia civil, religiosa, sesión pre-boda y fiesta completa?</summary>
                       <p>Sí. En la planificación previa armamos el cronograma a medida de su casamiento, cubriendo desde la ceremonia y los retratos de pareja antes de ingresar al salón hasta la recepción, vals, cotillón y fiesta completa.</p>
                     </details>
-                    <details name="faq-bodas">
+                    <details open>
                       <summary>2. ¿Por qué conviene contratar fotografía y video juntos con el mismo equipo?</summary>
-                      <p>Cuando fotografía y grabación pertenecen al mismo estudio, ambos profesionales trabajan coordinados bajo la misma estética visual, optimizan el tiempo de la sesión de pareja y cubren dos ángulos en simultáneo sin taparse en el altar ni en la pista.</p>
+                      <p>Cuando fotografía y grabación pertenecen al mismo estudio, ambos profesionales trabajan coordinados bajo la misma estética visual, optimizan el tiempo de la sesión de pareja y cubren dos ángulos en simultáneo en el altar y en la pista.</p>
                     </details>
-                    <details name="faq-bodas">
+                    <details open>
                       <summary>3. ¿Cómo funcionan las cuotas, el congelamiento de precio y la entrega?</summary>
                       <p>Ofrecemos hasta 6 cuotas, congelamos el precio por un plazo de 7 meses y mejoramos cualquier presupuesto. Todo el reportaje se entrega editado en máxima resolución y sin marcas de agua por Google Drive.</p>
                     </details>
@@ -603,25 +607,7 @@
                  ========================================================== -->
             <div role="tabpanel" id="panel-egresos" aria-labelledby="tab-egresos" hidden="until-found">
               <div class="tabpanel-inner">
-                <div class="category-module-header">
-                  <div>
-                    <span class="pill pill--gold">EGRESOS Y RECIBIDAS SECUNDARIAS Y UNIVERSITARIAS</span>
-                    <h3 class="category-module-title">El cierre de una etapa única: recibidas secundarias y universitarias, colaciones y noches de gala de egresados</h3>
-                  </div>
-                  <div class="category-module-actions">
-                    <button type="button" class="btn btn--yellow js-open-wa-widget" data-wa-preset="Hola! Quiero cotizar un presupuesto de Egresos / Recibida (secundaria o universitaria).">
-                      💬 Quiero cotizar Egresos / Recibida
-                    </button>
-                    <button type="button" class="btn btn--outline-white js-open-meeting-modal" data-context="Egresados / Recibida">
-                      📅 Agendar reunión o llamada (10 min)
-                    </button>
-                    <a href="egresados.html" class="btn btn--ghost-yellow">
-                      ↗ Abrir página exclusiva de Egresos
-                    </a>
-                  </div>
-                </div>
-
-                <!-- GALERÍA UNIFORME DE 12 FOTOS DE EGRESADOS Y RECIBIDAS -->
+                <!-- GALERÍA UNIFORME DE 12 FOTOS DE EGRESADOS Y RECIBIDAS ARRIBA DE TODO -->
                 <div class="curated-gallery-block">
                   <div class="curated-gallery-header">
                     <h4>Fotos Seleccionadas: Egresos y Recibidas Secundarias y Universitarias (12 fotografías)</h4>
@@ -714,6 +700,21 @@
                   </div>
                 </div>
 
+                <div class="category-module-header">
+                  <div>
+                    <span class="pill pill--gold">EGRESOS Y RECIBIDAS SECUNDARIAS Y UNIVERSITARIAS</span>
+                    <h3 class="category-module-title">El cierre de una etapa única: recibidas secundarias y universitarias, colaciones y noches de gala de egresados</h3>
+                  </div>
+                  <div class="category-module-actions">
+                    <button type="button" class="btn btn--yellow js-open-wa-widget" data-wa-preset="Hola, necesito asesoramiento para Egresos / Recibida">
+                      💬 Consultar asesoramiento Egresos / Recibida
+                    </button>
+                    <button type="button" class="btn btn--outline-white js-open-meeting-modal" data-context="Egresados / Recibida">
+                      📅 Agendar reunión o llamada (10 min)
+                    </button>
+                  </div>
+                </div>
+
                 <article class="unified-value-card">
                   <header class="unified-value-card__header">
                     <span class="eyebrow">SECUNDARIOS Y UNIVERSITARIOS</span>
@@ -741,15 +742,15 @@
                 <section class="category-faq" aria-label="Preguntas frecuentes sobre egresos y recibidas">
                   <h4 class="category-faq__title">Preguntas frecuentes sobre Egresos y Recibidas</h4>
                   <div class="faq-list">
-                    <details name="faq-egresos" open>
+                    <details open>
                       <summary>1. ¿Cubren tanto egresos y recibidas secundarias como universitarias?</summary>
                       <p>Sí. Realizamos coberturas completas tanto para colegios secundarios (último día, recibidas secundarias, acto de colación y fiesta de gala de egresados) como para recibidas universitarias y fiestas de graduación.</p>
                     </details>
-                    <details name="faq-egresos">
+                    <details open>
                       <summary>2. ¿Cómo organizan las fotografías familiares e individuales durante la fiesta de egresados?</summary>
                       <p>Coordinamos un esquema ágil durante la previa y el inicio de la noche para que cada egresado tenga sus retratos individuales, con su familia y con sus amigos sin demorar la cena, dedicando luego toda la cobertura a la bajada, el vals y la pista.</p>
                     </details>
-                    <details name="faq-egresos">
+                    <details open>
                       <summary>3. ¿Tienen cuotas, congelamiento de precio para cursos y mejoran presupuestos?</summary>
                       <p>Sí. Contamos con hasta 6 cuotas, congelamos el precio por un plazo de 7 meses ideal para organizar pagos grupales o familiares, y mejoramos cualquier presupuesto.</p>
                     </details>
@@ -763,25 +764,7 @@
                  ========================================================== -->
             <div role="tabpanel" id="panel-modelaje" aria-labelledby="tab-modelaje" hidden="until-found">
               <div class="tabpanel-inner">
-                <div class="category-module-header">
-                  <div>
-                    <span class="pill pill--gold">SESIONES DE MODELAJE Y BOOKS</span>
-                    <h3 class="category-module-title">Books profesionales, modelaje y sesiones personales con dirección de poses e iluminación editorial</h3>
-                  </div>
-                  <div class="category-module-actions">
-                    <button type="button" class="btn btn--yellow js-open-wa-widget" data-wa-preset="Hola! Quiero cotizar una sesión de Book / Modelaje.">
-                      💬 Quiero cotizar un Book / Sesión
-                    </button>
-                    <button type="button" class="btn btn--outline-white js-open-meeting-modal" data-context="Book de Modelaje / Personal">
-                      📅 Agendar reunión o llamada (10 min)
-                    </button>
-                    <a href="modelaje.html" class="btn btn--ghost-yellow">
-                      ↗ Abrir página exclusiva de Modelaje y Books
-                    </a>
-                  </div>
-                </div>
-
-                <!-- GALERÍA UNIFORME DE 12 FOTOS DE MODELAJE Y BOOKS -->
+                <!-- GALERÍA UNIFORME DE 12 FOTOS DE MODELAJE Y BOOKS ARRIBA DE TODO -->
                 <div class="curated-gallery-block">
                   <div class="curated-gallery-header">
                     <h4>Fotos Seleccionadas: Modelaje y Books (12 fotografías)</h4>
@@ -874,6 +857,21 @@
                   </div>
                 </div>
 
+                <div class="category-module-header">
+                  <div>
+                    <span class="pill pill--gold">SESIONES DE MODELAJE Y BOOKS</span>
+                    <h3 class="category-module-title">Books profesionales, modelaje y sesiones personales con dirección estética e iluminación editorial</h3>
+                  </div>
+                  <div class="category-module-actions">
+                    <button type="button" class="btn btn--yellow js-open-wa-widget" data-wa-preset="Hola, necesito asesoramiento para una sesión de Book / Modelaje">
+                      💬 Consultar asesoramiento de Book
+                    </button>
+                    <button type="button" class="btn btn--outline-white js-open-meeting-modal" data-context="Book de Modelaje / Personal">
+                      📅 Agendar reunión o llamada (10 min)
+                    </button>
+                  </div>
+                </div>
+
                 <article class="unified-value-card">
                   <header class="unified-value-card__header">
                     <span class="eyebrow">NUESTRA FORMA DE TRABAJAR EN BOOKS Y MODELAJE</span>
@@ -888,8 +886,8 @@
                       <p>Seleccionamos locaciones arquitectónicas, parques o entornos naturales adaptados a la estética de tus cambios de vestuario.</p>
                     </div>
                     <div class="unified-value-item">
-                      <strong>🎯 Dirección de poses en cada toma</strong>
-                      <p>Te guiamos con posturas, ángulos y expresiones naturales durante toda la sesión para que no necesites experiencia previa frente a cámara.</p>
+                      <strong>🎯 Guía estética en cada toma</strong>
+                      <p>Te acompañamos con ángulos, miradas y expresiones naturales durante toda la sesión para que no necesites experiencia previa frente a cámara.</p>
                     </div>
                     <div class="unified-value-item">
                       <strong>💳 Hasta 6 cuotas y Precio Congelado 7 meses</strong>
@@ -901,15 +899,15 @@
                 <section class="category-faq" aria-label="Preguntas frecuentes sobre modelaje y books">
                   <h4 class="category-faq__title">Preguntas frecuentes sobre Modelaje y Books</h4>
                   <div class="faq-list">
-                    <details name="faq-modelaje" open>
-                      <summary>1. ¿Necesito tener experiencia previa posando para realizar un Book?</summary>
-                      <p>No hace falta ninguna experiencia previa. Durante toda la sesión te dirigimos paso a paso en posturas, movimientos y miradas para que te sientas cómodo y logremos retratos fluidos y profesionales.</p>
+                    <details open>
+                      <summary>1. ¿Necesito tener experiencia previa frente a cámara para realizar un Book?</summary>
+                      <p>No hace falta ninguna experiencia previa. Durante toda la sesión te guiamos paso a paso en movimientos, ángulos y miradas para que te sientas cómodo y logremos retratos fluidos y profesionales.</p>
                     </details>
-                    <details name="faq-modelaje">
+                    <details open>
                       <summary>2. ¿Cuántos cambios de vestuario incluye la sesión y qué pasa si llueve?</summary>
                       <p>En la planificación previa por WhatsApp organizamos el tiempo para realizar distintos cambios de vestuario. Si el día del Book exterior hay mal clima, reprogramamos sin ningún costo adicional.</p>
                     </details>
-                    <details name="faq-modelaje">
+                    <details open>
                       <summary>3. ¿Qué medios de pago y promociones vigentes tienen disponibles?</summary>
                       <p>Podés abonar tu Book en hasta 6 cuotas, congelamos el precio por 7 meses al reservar tu fecha y mejoramos cualquier presupuesto.</p>
                     </details>
@@ -923,25 +921,7 @@
                  ========================================================== -->
             <div role="tabpanel" id="panel-infantil" aria-labelledby="tab-infantil" hidden="until-found">
               <div class="tabpanel-inner">
-                <div class="category-module-header">
-                  <div>
-                    <span class="pill pill--gold">COBERTURA INFANTIL Y CUMPLEAÑOS</span>
-                    <h3 class="category-module-title">Disfrutá cada instante del cumpleaños sin estar pendiente del celular mientras guardamos cada sonrisa</h3>
-                  </div>
-                  <div class="category-module-actions">
-                    <button type="button" class="btn btn--yellow js-open-wa-widget" data-wa-preset="Hola! Quiero cotizar la cobertura de un Cumpleaños Infantil.">
-                      💬 Quiero cotizar Cumple Infantil
-                    </button>
-                    <button type="button" class="btn btn--outline-white js-open-meeting-modal" data-context="Infantil / Cumpleaños">
-                      📅 Agendar reunión o llamada (10 min)
-                    </button>
-                    <a href="infantil.html" class="btn btn--ghost-yellow">
-                      ↗ Abrir página exclusiva de Infantil
-                    </a>
-                  </div>
-                </div>
-
-                <!-- GALERÍA UNIFORME DE 12 FOTOS INFANTILES -->
+                <!-- GALERÍA UNIFORME DE 12 FOTOS INFANTILES ARRIBA DE TODO -->
                 <div class="curated-gallery-block">
                   <div class="curated-gallery-header">
                     <h4>Fotos Seleccionadas: Infantil y Cumpleaños (12 fotografías)</h4>
@@ -980,7 +960,7 @@
                       <button type="button" class="photo-card__trigger js-open-lightbox" data-src="assets/portfolio/infantil_9.jpg" data-caption="Infantil • Carcajadas y abrazos espontáneos">
                         <img src="assets/portfolio/infantil_9.jpg" style="--pos: 50% 22%;" alt="Niña riendo a carcajadas durante un abrazo en su cumpleaños" width="1920" height="1272" loading="lazy">
                       </button>
-                      <figcaption>Risas Genuinas • Cero poses forzadas, 100 % disfrute</figcaption>
+                      <figcaption>Risas Genuinas • Expresiones naturales y 100 % disfrute</figcaption>
                     </figure>
 
                     <figure class="photo-card">
@@ -1034,6 +1014,21 @@
                   </div>
                 </div>
 
+                <div class="category-module-header">
+                  <div>
+                    <span class="pill pill--gold">COBERTURA INFANTIL Y CUMPLEAÑOS</span>
+                    <h3 class="category-module-title">Disfrutá cada instante del cumpleaños sin estar pendiente del celular mientras guardamos cada sonrisa</h3>
+                  </div>
+                  <div class="category-module-actions">
+                    <button type="button" class="btn btn--yellow js-open-wa-widget" data-wa-preset="Hola, necesito asesoramiento para un Cumpleaños Infantil">
+                      💬 Consultar asesoramiento Cumple Infantil
+                    </button>
+                    <button type="button" class="btn btn--outline-white js-open-meeting-modal" data-context="Infantil / Cumpleaños">
+                      📅 Agendar reunión o llamada (10 min)
+                    </button>
+                  </div>
+                </div>
+
                 <article class="unified-value-card">
                   <header class="unified-value-card__header">
                     <span class="eyebrow">NUESTRA FORMA DE TRABAJAR EN EVENTOS INFANTILES</span>
@@ -1045,7 +1040,7 @@
                   <div class="unified-value-grid">
                     <div class="unified-value-item">
                       <strong>🎈 Gestos y juegos espontáneos</strong>
-                      <p>Trabajamos a su ritmo y altura para retratar sus risas, asombro y expresiones reales sin forzarlos a quedarse quietos.</p>
+                      <p>Trabajamos a su ritmo y altura para retratar sus risas, asombro y expresiones reales mientras disfrutan su festejo.</p>
                     </div>
                     <div class="unified-value-item">
                       <strong>🎂 Ambientación, torta y familia</strong>
@@ -1061,15 +1056,15 @@
                 <section class="category-faq" aria-label="Preguntas frecuentes sobre eventos infantiles">
                   <h4 class="category-faq__title">Preguntas frecuentes sobre Infantil y Cumpleaños</h4>
                   <div class="faq-list">
-                    <details name="faq-infantil" open>
+                    <details open>
                       <summary>1. ¿Qué momentos incluye la cobertura de un cumpleaños infantil?</summary>
                       <p>Comenzamos registrando los detalles de la decoración, torta y mesa dulce antes de que se desarme, realizamos fotos naturales del cumpleañero con su familia, padrinos y abuelos, y cubrimos toda la animación, juegos y velitas.</p>
                     </details>
-                    <details name="faq-infantil">
+                    <details open>
                       <summary>2. ¿Cuántas fotos se entregan y cómo las descargan los familiares?</summary>
                       <p>Entregamos todas las fotografías logradas del evento editadas en alta resolución mediante un enlace privado de Google Drive fácil de compartir por WhatsApp con abuelos y padrinos.</p>
                     </details>
-                    <details name="faq-infantil">
+                    <details open>
                       <summary>3. ¿Cuáles son las promos vigentes para reservar fecha?</summary>
                       <p>Contamos con hasta 6 cuotas, congelamos el precio por un plazo de 7 meses y mejoramos cualquier presupuesto.</p>
                     </details>
@@ -1083,24 +1078,6 @@
                  ========================================================== -->
             <div role="tabpanel" id="panel-bautismos" aria-labelledby="tab-bautismos" hidden="until-found">
               <div class="tabpanel-inner">
-                <div class="category-module-header">
-                  <div>
-                    <span class="pill pill--gold">COBERTURA DE BAUTISMOS Y COMUNIÓN</span>
-                    <h3 class="category-module-title">Un recuerdo sagrado y familiar: emoción real en la iglesia y en el festejo junto a tus seres queridos</h3>
-                  </div>
-                  <div class="category-module-actions">
-                    <button type="button" class="btn btn--yellow js-open-wa-widget" data-wa-preset="Hola! Quiero cotizar un presupuesto de Bautismo / Comunión.">
-                      💬 Quiero cotizar Bautismo / Comunión
-                    </button>
-                    <button type="button" class="btn btn--outline-white js-open-meeting-modal" data-context="Bautismo / Comunión">
-                      📅 Agendar reunión o llamada (10 min)
-                    </button>
-                    <a href="bautismos.html" class="btn btn--ghost-yellow">
-                      ↗ Abrir página exclusiva de Bautismos
-                    </a>
-                  </div>
-                </div>
-
                 <div class="curated-gallery-block">
                   <div class="curated-gallery-header">
                     <h4>Fotos Seleccionadas: Bautismos y Comunión</h4>
@@ -1127,6 +1104,21 @@
                       </button>
                       <figcaption>Ceremonia y Compañeros • Cobertura respetuosa y nítida</figcaption>
                     </figure>
+                  </div>
+                </div>
+
+                <div class="category-module-header">
+                  <div>
+                    <span class="pill pill--gold">COBERTURA DE BAUTISMOS Y COMUNIÓN</span>
+                    <h3 class="category-module-title">Un recuerdo sagrado y familiar: emoción real en la iglesia y en el festejo junto a tus seres queridos</h3>
+                  </div>
+                  <div class="category-module-actions">
+                    <button type="button" class="btn btn--yellow js-open-wa-widget" data-wa-preset="Hola, necesito asesoramiento para Bautismo / Comunión">
+                      💬 Consultar asesoramiento Bautismo / Comunión
+                    </button>
+                    <button type="button" class="btn btn--outline-white js-open-meeting-modal" data-context="Bautismo / Comunión">
+                      📅 Agendar reunión o llamada (10 min)
+                    </button>
                   </div>
                 </div>
 
@@ -1157,15 +1149,15 @@
                 <section class="category-faq" aria-label="Preguntas frecuentes sobre bautismos y comunión">
                   <h4 class="category-faq__title">Preguntas frecuentes sobre Bautismos y Comunión</h4>
                   <div class="faq-list">
-                    <details name="faq-bautismos" open>
+                    <details open>
                       <summary>1. ¿Se puede contratar solo la ceremonia en iglesia o sumar el festejo en salón?</summary>
                       <p>Ambas opciones están disponibles: podés contratar únicamente la cobertura en la iglesia con retratos familiares o sumar la recepción/almuerzo posterior.</p>
                     </details>
-                    <details name="faq-bautismos">
+                    <details open>
                       <summary>2. ¿Cómo trabajan cuando las comuniones son grupales?</summary>
                       <p>Coordinamos previamente por WhatsApp para hacer foco dedicado en tu hijo o hija durante toda la ceremonia y realizar sus retratos individuales y con familiares al terminar.</p>
                     </details>
-                    <details name="faq-bautismos">
+                    <details open>
                       <summary>3. ¿Qué promos vigentes aplican a Bautismos y Comunión?</summary>
                       <p>Podés abonar en hasta 6 cuotas, congelamos el precio por 7 meses y mejoramos cualquier presupuesto.</p>
                     </details>
@@ -1302,7 +1294,7 @@
               <li>Entrega de todas las fotografías editadas mediante <strong>Google Drive</strong>.</li>
             </ul>
             <footer class="combo-card__footer">
-              <button type="button" class="btn btn--outline-white btn--full js-open-wa-widget" data-wa-preset="Hola! Quiero cotizar el Combo Simple (Solo Fotografía) para mi evento.">
+              <button type="button" class="btn btn--outline-white btn--full js-open-wa-widget" data-wa-preset="Hola, necesito asesoramiento por el Combo Simple para mi evento">
                 Consultar valor del Combo Simple →
               </button>
             </footer>
@@ -1312,19 +1304,18 @@
             <header class="combo-card__header">
               <span class="combo-tier combo-tier--yellow">NIVEL 02 • MÁS ELEGIDO</span>
               <h3 class="combo-title">Combo 2 Premium</h3>
-              <p class="combo-subtitle">Fotografía y Grabación | <strong>Dos Fotógrafos</strong></p>
+              <p class="combo-subtitle">Fotografía y Video Resumen | <strong>Dos Fotógrafos</strong></p>
             </header>
             <ul class="combo-features">
               <li><strong>Cobertura de 20:00 a 03:00 hs con 2 profesionales.</strong></li>
-              <li>Grabación de la entrada y momentos destacados.</li>
-              <li>Fotos de entrada y familiares.</li>
+              <li><strong>Video resumen de toda la noche (clip de hasta 15 min):</strong> realizamos pequeñas grabaciones durante el evento y editamos un resumen con todos los momentos importantes y música de fondo.</li>
+              <li>Fotos de previa en el salón, entrada y retratos familiares.</li>
               <li>Registro completo de decoración, torta y mesa dulce.</li>
-              <li>Fotografías y grabación multicámara del vals.</li>
-              <li>Fotos del cotillón y fiesta + grabación del ambiente.</li>
-              <li>Entrega de fotos y videos editados mediante <strong>Google Drive</strong>.</li>
+              <li>Fotografías y grabación multicámara del vals, cotillón y fiesta.</li>
+              <li>Entrega de fotos y video editados mediante <strong>Google Drive</strong>.</li>
             </ul>
             <footer class="combo-card__footer">
-              <button type="button" class="btn btn--yellow btn--full js-open-wa-widget" data-wa-preset="Hola! Quiero cotizar el Combo 2 Premium (Fotografía y Grabación con 2 fotógrafos).">
+              <button type="button" class="btn btn--yellow btn--full js-open-wa-widget" data-wa-preset="Hola, necesito asesoramiento por el Combo 2 Premium (Foto + Video Resumen)">
                 Cotizar Combo 2 Premium por WhatsApp →
               </button>
             </footer>
@@ -1334,19 +1325,18 @@
             <header class="combo-card__header">
               <span class="combo-tier">NIVEL 03 • EXPERIENCIA TOTAL</span>
               <h3 class="combo-title">Combo 3 Exclusivo</h3>
-              <p class="combo-subtitle">Fotografía, Video y Previa | <strong>Dos Fotógrafos</strong></p>
+              <p class="combo-subtitle">Fotografía, Video Completo y Previa | <strong>Dos Fotógrafos</strong></p>
             </header>
             <ul class="combo-features">
-              <li><strong>Todo lo incluido en el Combo 2 Premium.</strong></li>
-              <li><strong>Book fotográfico profesional</strong> en locación a elección.</li>
-              <li>Fotos con distintos cambios de vestuario.</li>
+              <li><strong>Cobertura integral de 20:00 a 03:00 hs con 2 profesionales.</strong></li>
+              <li><strong>Video amplio de toda la noche con sonido ambiente:</strong> película más completa con todos los momentos importantes, voces, brindis, reacciones, audio ambiente en vivo y musicalización.</li>
+              <li><strong>Book fotográfico profesional</strong> en locación a elección con distintos cambios de vestuario.</li>
               <li>Sesión previa de <strong>1:30 hs con familiares y amigos</strong>.</li>
-              <li><strong>Video personalizado para proyectar en el salón:</strong> recopilación de fotos desde la infancia hasta la actualidad.</li>
-              <li><strong>Saludos en video de hasta 15 familiares.</strong></li>
+              <li><strong>Video personalizado para proyectar en el salón:</strong> recopilación de fotos desde la infancia hasta la actualidad + saludos en video de hasta 15 familiares.</li>
               <li>Edición completa y entrega de fotos y videos mediante <strong>Google Drive</strong>.</li>
             </ul>
             <footer class="combo-card__footer">
-              <button type="button" class="btn btn--outline-white btn--full js-open-wa-widget" data-wa-preset="Hola! Quiero cotizar el Combo 3 Exclusivo (Foto + Video + Book Previo + Video para el salón).">
+              <button type="button" class="btn btn--outline-white btn--full js-open-wa-widget" data-wa-preset="Hola, necesito asesoramiento por el Combo 3 Exclusivo (Foto + Video Completo con sonido ambiente + Previa)">
                 Consultar Combo 3 Exclusivo →
               </button>
             </footer>
@@ -1363,16 +1353,18 @@
             <span class="pill pill--black">PROMOS VIGENTES • PIXER PRODUCCIONES</span>
             <h2 id="price-match-heading">Hasta 6 cuotas • Congelamos precio 7 meses • Mejoramos cualquier presupuesto</h2>
             <p>
-              Mejoramos cualquier presupuesto en todos nuestros servicios (15 Años, Bodas, Egresos y Recibidas Secundarias y Universitarias, Books, Infantil y Bautismos). Mandanos por WhatsApp qué te ofrecieron o agendá una llamada de 10 minutos.
+              Fotografía y video para eventos en 15 Años, Bodas, Egresos y Recibidas Secundarias y Universitarias, Books, Infantil y Bautismos. Escribinos directo por WhatsApp para asesorarte a medida y mejorar cualquier presupuesto.
             </p>
           </div>
           <div class="price-match-box__actions">
-            <button type="button" class="btn btn--black btn--lg js-open-wa-widget" data-wa-preset="Hola! Ya tengo un presupuesto y quiero saber cómo lo pueden mejorar.">
-              🔥 Mejorar cualquier presupuesto
-            </button>
-            <button type="button" class="btn btn--outline-black btn--lg js-open-meeting-modal" data-context="Mejorar un presupuesto">
-              📞 Solicitar llamada comparativa
-            </button>
+            <a
+              href="https://wa.me/5493512712104?text=Hola%2C%20necesito%20asesoramiento%20para%20un%20evento"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn--black btn--lg"
+            >
+              💬 Consultar asesoramiento para tu evento
+            </a>
           </div>
         </div>
       </div>
@@ -1384,74 +1376,68 @@
     <div class="container site-footer__inner">
       <div class="site-footer__brand">
         <img src="assets/brand/logo_alt.png" alt="PIXER Producciones" width="160" height="52" loading="lazy">
-        <p>Fotografía y producción audiovisual profesional para eventos y sesiones. Estética de alta definición, calidez humana y compromiso en cada entrega.</p>
+        <p>Fotografía y video para eventos y sesiones profesionales. Estética de alta definición, calidez humana y compromiso en cada entrega.</p>
       </div>
       <div class="site-footer__links">
-        <h4>Módulos y Servicios</h4>
+        <h4>Portfolio y Servicios</h4>
         <ul>
-          <li><a href="15-anos.html">Módulo Exclusivo: 15 Años</a></li>
-          <li><a href="bodas.html">Módulo Exclusivo: Bodas y Casamientos</a></li>
-          <li><a href="egresados.html">Módulo Exclusivo: Egresos y Recibidas</a></li>
-          <li><a href="modelaje.html">Módulo Exclusivo: Modelaje y Books</a></li>
-          <li><a href="infantil.html">Módulo Exclusivo: Infantil y Cumpleaños</a></li>
-          <li><a href="bautismos.html">Módulo Exclusivo: Bautismos y Comunión</a></li>
-          <li class="is-staged-hidden" hidden><a href="fotografia-deportiva.html">Módulo Exclusivo: Fotografía Deportiva</a></li>
+          <li><a href="#portfolio-categorias" data-jump-tab="tab-15">15 Años</a></li>
+          <li><a href="#portfolio-categorias" data-jump-tab="tab-bodas">Bodas y Casamientos</a></li>
+          <li><a href="#portfolio-categorias" data-jump-tab="tab-egresos">Egresos y Recibidas</a></li>
+          <li><a href="#portfolio-categorias" data-jump-tab="tab-modelaje">Modelaje y Books</a></li>
+          <li><a href="#portfolio-categorias" data-jump-tab="tab-infantil">Infantil y Cumpleaños</a></li>
+          <li><a href="#portfolio-categorias" data-jump-tab="tab-bautismos">Bautismos y Comunión</a></li>
+          <li class="is-staged-hidden" hidden><a href="#portfolio-categorias" data-jump-tab="tab-deportiva">Fotografía Deportiva</a></li>
         </ul>
       </div>
       <div class="site-footer__contact">
         <h4>Contacto Directo</h4>
         <p>💳 Promos Vigentes: Hasta 6 cuotas • Congelamos precio 7 meses • Mejoramos cualquier presupuesto.</p>
         <p>📞 WhatsApp y Llamadas: <a href="tel:+5493512712104" class="text-yellow"><strong>+54 9 3512 71-2104</strong></a></p>
-        <button type="button" class="btn btn--yellow js-open-wa-widget" data-wa-preset="Hola! Quiero cotizar un presupuesto de 15 años.">
+        <a
+          href="https://wa.me/5493512712104?text=Hola%2C%20necesito%20asesoramiento%20para%20un%20evento"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn--yellow"
+        >
           💬 WhatsApp +54 9 3512 71-2104
-        </button>
+        </a>
       </div>
     </div>
     <div class="container site-footer__bottom">
-      <p>© 2026 PIXER Producciones • Todos los derechos reservados.</p>
+      <p>© 2026 PIXER Producciones • Fotografía y video para eventos • Todos los derechos reservados.</p>
     </div>
   </footer>
 
-  <!-- MINI CUADRADITO PRE-WHATSAPP FLOTANTE -->
-  <aside class="wa-floating" aria-label="Chat rápido de WhatsApp">
+  <!-- MINI FORMULARIO DE WHATSAPP ESTILO PERFIL REAL (SIMPLE Y RESPONSIVE) -->
+  <aside class="wa-floating" aria-label="Chat directo de WhatsApp">
     <div class="wa-mini-card" id="wa-interactive-panel">
       <header class="wa-mini-card__header">
         <div class="wa-mini-card__agent">
-          <span class="wa-status-dot" aria-hidden="true"></span>
+          <img src="assets/brand/favicon.png" alt="Logo Pixer" class="wa-profile-avatar" width="36" height="36">
           <div>
-            <strong>PIXER Producciones</strong>
-            <span>En línea • Respuesta inmediata</span>
+            <strong>Pixer</strong>
+            <span>Fotografía y video para eventos</span>
           </div>
         </div>
-        <button type="button" class="wa-mini-card__close" id="wa-panel-close" aria-label="Minimizar chat">✕</button>
+        <button type="button" class="wa-mini-card__close" id="wa-panel-close" aria-label="Minimizar ventana de WhatsApp">✕</button>
       </header>
 
       <div class="wa-mini-card__body">
-        <div class="wa-bubble-incoming">
-          ¡Hola! 👋 ¿Qué servicio te gustaría cotizar?
-        </div>
-
-        <div class="wa-preset-chips" aria-label="Opciones rápidas de mensaje">
-          <button type="button" class="wa-chip is-selected" data-chip-msg="Hola! Quiero cotizar un presupuesto de 15 años.">15 Años</button>
-          <button type="button" class="wa-chip" data-chip-msg="Hola! Tengo un presupuesto y quiero que me lo mejoren.">Mejorar presupuesto</button>
-          <button type="button" class="wa-chip" data-chip-msg="Hola! Quiero cotizar un presupuesto de Boda.">Bodas</button>
-          <button type="button" class="wa-chip" data-chip-msg="Hola! Quiero cotizar Egresos / Recibida (secundaria o universitaria).">Egresos y Recibidas</button>
-          <button type="button" class="wa-chip" data-chip-msg="Hola! Quiero cotizar Bautismo / Comunión o Cumple Infantil.">Bautismo / Infantil</button>
-        </div>
-
         <form id="wa-mini-form" class="wa-mini-form">
-          <label for="wa-custom-input" class="sr-only">Tu mensaje para WhatsApp</label>
-          <textarea id="wa-custom-input" rows="2" class="wa-mini-input">Hola! Quiero cotizar un presupuesto de 15 años.</textarea>
+          <label for="wa-custom-input" class="sr-only">Mensaje para WhatsApp</label>
+          <textarea id="wa-custom-input" rows="2" class="wa-mini-input">Hola, necesito asesoramiento para un evento</textarea>
           <button type="submit" class="wa-mini-send">
-            Enviar a WhatsApp ➤
+            Enviar
           </button>
         </form>
       </div>
     </div>
 
     <button type="button" class="wa-fab" id="wa-fab-toggle" aria-expanded="true" aria-controls="wa-interactive-panel">
-      <span class="wa-fab__icon" aria-hidden="true">💬</span>
-      <span class="wa-fab__label">Quiero cotizar un presupuesto</span>
+      <img src="assets/brand/favicon.png" alt="" class="wa-fab__avatar" width="30" height="30">
+      <span class="wa-fab__dot" aria-hidden="true"></span>
+      <span class="wa-fab__label">Pixer • WhatsApp</span>
     </button>
   </aside>
 

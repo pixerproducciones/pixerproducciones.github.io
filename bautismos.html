@@ -15,7 +15,6 @@
   <script type="module" src="app.js"></script>
 </head>
 <body>
-
   <!-- BARRA SUPERIOR PROMOCIONAL UNIFICADA -->
   <aside class="promo-topbar" aria-label="Promos vigentes">
     <div class="container promo-topbar__viewport">
@@ -24,37 +23,45 @@
         <p class="promo-topbar__text">
           💳 <strong>HASTA 6 CUOTAS</strong> <span class="promo-sep">•</span>
           🔒 <strong>CONGELAMOS PRECIO 7 MESES</strong> <span class="promo-sep">•</span>
-          🔥 <strong>MEJORAMOS CUALQUIER PRESUPUESTO</strong>
+          🔥 <strong>MEJORAMOS CUALQUIER PRESUPUESTO</strong> <span class="promo-sep">•</span>
+          📸 <strong>FOTOGRAFÍA Y VIDEO PARA EVENTOS</strong>
         </p>
         <a href="#mejoramos-presupuesto" class="promo-topbar__cta">Ver beneficio →</a>
       </div>
     </div>
   </aside>
 
-  <!-- HEADER -->
-  <header class="site-header">
+  <!-- HEADER HORIZONTAL -->
+  <header class="site-header is-wide">
     <div class="container site-header__inner">
       <a href="index.html" class="brand-link" aria-label="PIXER Producciones - Volver al Inicio">
         <img src="assets/brand/logo_alt.png" alt="PIXER Producciones" class="brand-logo-nav" width="180" height="58">
       </a>
       <nav class="main-nav" aria-label="Navegación principal">
-        <ul class="main-nav__list">
-          <li><a href="index.html">← Inicio</a></li>
-          <li><a href="15-anos.html">15 Años</a></li>
-          <li><a href="bodas.html">Bodas</a></li>
-          <li><a href="egresados.html">Egresados</a></li>
-          <li><a href="modelaje.html">Modelaje</a></li>
-          <li><a href="infantil.html">Infantil</a></li>
-          <li><a href="bautismos.html" class="nav-pill-link">Bautismos y Comunión</a></li>
-          <li class="is-staged-hidden" hidden><a href="fotografia-deportiva.html">Fotografía Deportiva</a></li>
+        <button
+          class="menu-button"
+          type="button"
+          popovertarget="site-menu"
+          popovertargetaction="toggle"
+          aria-controls="site-menu"
+        >
+          <span aria-hidden="true">☰</span>
+          <span>Menú</span>
+        </button>
+        <ul id="site-menu" class="main-nav__list">
+          <li><a href="index.html#quienes-somos">Quiénes Somos</a></li>
+          <li><a href="index.html#portfolio-categorias">Portfolio y Servicios</a></li>
+          <li><a href="index.html#proceso-trabajo">Cómo Trabajamos</a></li>
+          <li><a href="index.html#combos">Combos</a></li>
+          <li><a href="#mejoramos-presupuesto" class="nav-highlight">Mejoramos Presupuestos</a></li>
         </ul>
       </nav>
       <div class="site-header__actions">
-        <button type="button" class="btn btn--ghost-yellow js-open-meeting-modal" data-context="Bautismo / Comunión">
+        <button type="button" class="btn btn--ghost-yellow js-open-meeting-modal" data-context="Header">
           Agendar llamada
         </button>
-        <button type="button" class="btn btn--yellow js-open-wa-widget" data-wa-preset="Hola! Quiero cotizar un presupuesto de Bautismo / Comunión.">
-          Cotizar Ahora
+        <button type="button" class="btn btn--yellow js-open-wa-widget" data-wa-preset="Hola, necesito asesoramiento para un evento">
+          Cotizar por WhatsApp
         </button>
       </div>
     </div>
@@ -192,79 +199,74 @@
           <h2 class="section-title">Preguntas frecuentes sobre <span class="text-yellow">Bautismos y Comunión</span></h2>
         </div>
         <div class="faq-list">
-          <details name="faq-bautismos-landing" open>
+          <details open>
             <summary>1. ¿Se puede contratar solo la ceremonia en iglesia o también el festejo posterior?</summary>
             <p>Ofrecemos ambas opciones: podés contratar únicamente el registro completo en la iglesia (incluyendo las fotos con padrinos y familiares a la salida) o sumar la cobertura del almuerzo/festejo en salón o domicilio.</p>
           </details>
-          <details name="faq-bautismos-landing">
+          <details open>
             <summary>2. ¿Cómo trabajan cuando las comuniones son grupales junto a otros chicos?</summary>
             <p>Coordinamos previamente por WhatsApp la ubicación y los detalles para seguir de cerca a tu hijo o hija en cada momento clave (ingreso, sacramento y bendición), además de realizar su sesión individual y familiar al finalizar la misa.</p>
           </details>
-          <details name="faq-bautismos-landing">
+          <details open>
             <summary>3. ¿Qué facilidades de pago ofrecen y cómo se entregan las fotografías?</summary>
             <p>Podés abonar en hasta 6 cuotas, congelamos el precio por un plazo de 7 meses y mejoramos cualquier presupuesto. Todas las fotos se entregan editadas en alta resolución y sin marcas de agua mediante carpeta privada en Google Drive.</p>
           </details>
         </div>
       </div>
     </section>
-
     <!-- CIERRE MEJORAMOS CUALQUIER PRESUPUESTO -->
     <section id="mejoramos-presupuesto" class="price-match-section">
       <div class="container">
         <div class="price-match-box">
           <div class="price-match-box__content">
             <span class="pill pill--black">PROMOS VIGENTES • PIXER PRODUCCIONES</span>
-            <h2>Mejoramos cualquier presupuesto en todos nuestros servicios.</h2>
-            <p>Aprovechá hasta 6 cuotas y congelamiento de precio por 7 meses. Mandanos por WhatsApp tu consulta o agendá una llamada de 10 minutos.</p>
+            <h2>Hasta 6 cuotas • Congelamos precio 7 meses • Mejoramos cualquier presupuesto</h2>
+            <p>Fotografía y video para eventos en todos nuestros servicios. Escribinos directo por WhatsApp para asesorarte a medida.</p>
           </div>
           <div class="price-match-box__actions">
-            <button type="button" class="btn btn--black btn--lg js-open-wa-widget" data-wa-preset="Hola! Tengo un presupuesto y quiero saber cómo lo pueden mejorar.">
-              🔥 Mejorar mi presupuesto por WhatsApp
-            </button>
+            <a
+              href="https://wa.me/5493512712104?text=Hola%2C%20necesito%20asesoramiento%20para%20un%20evento"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn--black btn--lg"
+            >
+              💬 Consultar asesoramiento para tu evento
+            </a>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- MINI CUADRADITO PRE-WHATSAPP FLOTANTE -->
-  <aside class="wa-floating" aria-label="Chat rápido de WhatsApp">
+  <!-- MINI FORMULARIO DE WHATSAPP ESTILO PERFIL REAL -->
+  <aside class="wa-floating" aria-label="Chat directo de WhatsApp">
     <div class="wa-mini-card" id="wa-interactive-panel">
       <header class="wa-mini-card__header">
         <div class="wa-mini-card__agent">
-          <span class="wa-status-dot" aria-hidden="true"></span>
+          <img src="assets/brand/favicon.png" alt="Logo Pixer" class="wa-profile-avatar" width="36" height="36">
           <div>
-            <strong>PIXER • Bautismos y Comunión</strong>
-            <span>En línea • Respuesta inmediata</span>
+            <strong>Pixer</strong>
+            <span>Fotografía y video para eventos</span>
           </div>
         </div>
-        <button type="button" class="wa-mini-card__close" id="wa-panel-close" aria-label="Minimizar chat">✕</button>
+        <button type="button" class="wa-mini-card__close" id="wa-panel-close" aria-label="Minimizar ventana de WhatsApp">✕</button>
       </header>
 
       <div class="wa-mini-card__body">
-        <div class="wa-bubble-incoming">
-          ¡Hola! 👋 Enviá tu mensaje directo para cotizar Bautismo o Comunión:
-        </div>
-
-        <div class="wa-preset-chips">
-          <button type="button" class="wa-chip is-selected" data-chip-msg="Hola! Quiero cotizar un presupuesto de Bautismo / Comunión.">Bautismo / Comunión</button>
-          <button type="button" class="wa-chip" data-chip-msg="Hola! Tengo un presupuesto y quiero que me lo mejoren.">Mejorar presupuesto</button>
-          <button type="button" class="wa-chip" data-chip-msg="Hola! Quiero consultar por las hasta 6 cuotas y congelamiento de precio por 7 meses.">6 cuotas / Congelar precio</button>
-        </div>
-
         <form id="wa-mini-form" class="wa-mini-form">
-          <label for="wa-custom-input" class="sr-only">Tu mensaje para WhatsApp</label>
-          <textarea id="wa-custom-input" rows="2" class="wa-mini-input">Hola! Quiero cotizar un presupuesto de Bautismo / Comunión.</textarea>
+          <label for="wa-custom-input" class="sr-only">Mensaje para WhatsApp</label>
+          <textarea id="wa-custom-input" rows="2" class="wa-mini-input">Hola, necesito asesoramiento para un evento</textarea>
           <button type="submit" class="wa-mini-send">
-            Enviar a WhatsApp ➤
+            Enviar
           </button>
         </form>
       </div>
     </div>
 
     <button type="button" class="wa-fab" id="wa-fab-toggle" aria-expanded="true" aria-controls="wa-interactive-panel">
-      <span class="wa-fab__icon" aria-hidden="true">💬</span>
-      <span class="wa-fab__label">Quiero cotizar Bautismo / Comunión</span>
+      <img src="assets/brand/favicon.png" alt="" class="wa-fab__avatar" width="30" height="30">
+      <span class="wa-fab__dot" aria-hidden="true"></span>
+      <span class="wa-fab__label">Pixer • WhatsApp</span>
     </button>
   </aside>
 
