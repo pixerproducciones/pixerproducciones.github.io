@@ -1,17 +1,18 @@
 # PIXER Producciones — Sitio Web Oficial y Portfolio
 
-Sitio web de fotografía y producción audiovisual con Fotografía y Video Profesional para Eventos, combinando estética de **portfolio profesional** con estructura de **landing page de alta conversión para Google Ads**.
+Sitio web de fotografía y producción audiovisual para eventos (`https://pixerproducciones.github.io/`), combinando estética de **portfolio profesional** con estructura de **landing pages independientes de alta conversión para Google Ads**.
 
-## Estructura de Módulos
-1. **Barra Superior Promocional (*Top Bar* estilo Black Friday)**: Espacio preparado para medios de pago (*"Hasta 6 cuotas sin interés"*), cobertura provincial y gancho comercial.
-2. **Primera Pantalla (*Hero + Quiénes Somos*)**: Fuerte identidad **Amarillo (`#FFD000` / `#C7A75E`) + Negro (`#121213`)**, logo oficial destacado, gancho **"Mejoramos cualquier presupuesto"** y doble CTA (**WhatsApp Interactivo** + **Agendar reunión o llamada de 10 minutos**).
-3. **Selector de Categorías ("Cuadraditos" interactivos) + Sub-Módulos Personalizados por Público**:
-   - **15 Años**: Atención dual para **La Quinceañera** (naturalidad, book con Plan B por lluvia, fiesta sin cortes) y para **Mamá y Papá** (grupo de WhatsApp, hasta 2 fotógrafos, video desde la infancia + saludos de 15 familiares, tranquilidad).
-   - **Bodas y Casamientos**: Fotoperiodismo sin poses rígidas y equipo coordinado de foto + video.
-   - **Egresados y Recibidas**: Gala de egreso y cobertura de última materia junto a la familia.
-   - **Modelaje y Books**: Producción editorial, urbana y golden hour con dirección de poses paso a paso.
-   - **Infantil y Cumpleaños**: Cobertura espontánea para que los padres suelten el celular y disfruten.
-   - **Foto Producto y Marcas**: Fotografía comercial para e-commerce, catálogos y redes.
-4. **Proceso de Trabajo (*"Cómo encaramos tu proyecto"*)**: 5 etapas desde la creación del grupo de WhatsApp hasta la edición y entrega en Google Drive.
+## Estructura de Módulos y Beneficios Vigentes
+1. **Barra Superior de Promos Vigentes (*Top Bar*)**: Destaca **`PROMOS VIGENTES`**, **Hasta 6 cuotas**, **Congelamos el precio por un plazo de 7 meses** y **Mejoramos cualquier presupuesto** (aplicable a todos los servicios).
+2. **Primera Pantalla (*Hero + Quiénes Somos*)**: Identidad **Amarillo (`#FFD000` / `#C7A75E`) + Negro (`#121213`)**, logo oficial circular como favicon, propuesta de mejora de cualquier presupuesto y doble CTA (**WhatsApp Directo** `+54 9 3512 71-2104` + **Agendar llamada de 10 minutos**).
+3. **Módulos de Servicio (Pestañas en Home + Landings Independientes con Galería Uniforme 4:3 en Primera Vista)**:
+   - **15 Años (`15-anos.html`)**: 15 fotos seleccionadas en grilla uniforme, book previo con Plan B por lluvia, previa nocturna y cobertura integral de fiesta.
+   - **Bodas y Casamientos (`bodas.html`)**: 12 fotos seleccionadas en grilla uniforme, civil, ceremonia y fiesta completa con equipo coordinado de foto + video.
+   - **Egresos y Recibidas Secundarias y Universitarias (`egresados.html`)**: 12 fotos en grilla uniforme para recepciones, galas de egreso secundarias y recibidas secundarias y universitarias.
+   - **Modelaje y Books (`modelaje.html`)**: 12 fotos editoriales y urbanas en grilla uniforme con guía de poses paso a paso.
+   - **Infantil y Cumpleaños (`infantil.html`)**: 12 fotos espontáneas en grilla uniforme de cumpleaños infantiles y festejos familiares.
+   - **Bautismos y Comunión (`bautismos.html`)**: Galería dedicada de ceremonia religiosa y festejo familiar.
+   - **Fotografía Deportiva (`fotografia-deportiva.html`)**: Módulo completo preparado en segundo plano (*oculto al público con `hidden` / `.is-staged-hidden`* hasta cargar su selección fotográfica).
+4. **Proceso de Trabajo (*"Cómo encaramos tu proyecto"*)**: 5 etapas desde la creación del grupo exclusivo de WhatsApp hasta la edición profesional y entrega digital en alta resolución.
 5. **Combos de Cobertura**: *Combo Simple*, *Combo 2 Premium* y *Combo 3 Exclusivo*.
-6. **Cierre de Conversión + Widget Flotante de WhatsApp + Modal Nativo de Reunión/Llamada**.
+6. **Cierre de Conversión + Pre-WhatsApp Flotante contextual + Modal Nativo de Llamada**.

@@ -16,9 +16,9 @@ function buildWhatsAppUrl(message) {
 /* ==========================================================================
    1. SISTEMA DE SUB-MÓDULOS POR CATEGORÍA + ROUTING PARA GOOGLE ADS
    ========================================================================== */
-const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
-const panels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
-const categorySquares = Array.from(document.querySelectorAll('.category-square'));
+const tabs = Array.from(document.querySelectorAll('[role="tab"]:not(.is-staged-hidden)'));
+const panels = Array.from(document.querySelectorAll('[role="tabpanel"]:not(.is-staged-hidden)'));
+const categorySquares = Array.from(document.querySelectorAll('.category-square:not(.is-staged-hidden)'));
 const waCustomInput = document.getElementById('wa-custom-input');
 const waPanel = document.getElementById('wa-interactive-panel');
 const waFabToggle = document.getElementById('wa-fab-toggle');
@@ -59,7 +59,6 @@ function selectCategoryTab(targetTab, { scrollToModule = false, moveFocus = fals
     sq.classList.toggle('is-active', sq.dataset.targetTab === targetTab.id);
   }
 
-  // Actualizar el mensaje del mini cuadradito pre-WhatsApp según la categoría activa
   if (targetTab.dataset.waText) {
     setWaPresetMessage(targetTab.dataset.waText);
   }
@@ -126,7 +125,7 @@ for (const link of document.querySelectorAll('[data-jump-tab]')) {
   });
 }
 
-// Soporte de parámetros URL para campañas de Google Ads (ej. ?modulo=15-anos o ?modulo=bodas)
+// Soporte de parámetros URL para campañas de Google Ads
 const urlParams = new URLSearchParams(window.location.search);
 const requestedModule = urlParams.get('modulo') || window.location.hash.replace('#', '');
 const moduleMap = {
@@ -135,7 +134,7 @@ const moduleMap = {
   'egresados': 'tab-egresos',
   'modelaje': 'tab-modelaje',
   'infantil': 'tab-infantil',
-  'producto': 'tab-producto'
+  'bautismos': 'tab-bautismos'
 };
 if (requestedModule && moduleMap[requestedModule]) {
   const initialTab = document.getElementById(moduleMap[requestedModule]);
@@ -172,14 +171,14 @@ for (const chip of waChips) {
 
 for (const btn of document.querySelectorAll('.js-open-wa-widget')) {
   btn.addEventListener('click', () => {
-    const preset = btn.dataset.waPreset || 'Hola! Quiero cotizar un presupuesto de 15 años.';
+    const preset = btn.dataset.waPreset || 'Hola! Quiero cotizar un presupuesto para mi evento.';
     setWaPresetMessage(preset, { openCard: true });
   });
 }
 
 waMiniForm?.addEventListener('submit', (event) => {
   event.preventDefault();
-  const msg = waCustomInput?.value || 'Hola! Quiero cotizar un presupuesto de 15 años.';
+  const msg = waCustomInput?.value || 'Hola! Quiero cotizar un presupuesto para mi evento.';
   window.open(buildWhatsAppUrl(msg), '_blank', 'noopener,noreferrer');
 });
 
@@ -196,10 +195,11 @@ for (const trigger of document.querySelectorAll('.js-open-meeting-modal')) {
     if (eventTypeSelect) {
       if (ctx.includes('15')) eventTypeSelect.value = '15 Años';
       else if (ctx.includes('Boda')) eventTypeSelect.value = 'Boda / Casamiento';
-      else if (ctx.includes('Egresados')) eventTypeSelect.value = 'Egresados / Recibida';
+      else if (ctx.includes('Egresados')) eventTypeSelect.value = 'Egresados / Recibidas (Secundario o Universitario)';
       else if (ctx.includes('Book') || ctx.includes('Modelaje')) eventTypeSelect.value = 'Book de Modelaje / Personal';
       else if (ctx.includes('Infantil')) eventTypeSelect.value = 'Infantil / Cumpleaños';
-      else if (ctx.includes('Producto')) eventTypeSelect.value = 'Foto Producto / Comercial';
+      else if (ctx.includes('Bautismo')) eventTypeSelect.value = 'Bautismo / Comunión';
+      else if (ctx.includes('Deportiva')) eventTypeSelect.value = 'Fotografía Deportiva';
       else if (ctx.includes('presupuesto')) eventTypeSelect.value = 'Mejorar un presupuesto';
     }
     meetingDialog?.showModal();

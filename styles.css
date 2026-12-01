@@ -86,6 +86,11 @@ img {
   border: 0;
 }
 
+.is-staged-hidden,
+[hidden]:not([hidden="until-found"]) {
+  display: none !important;
+}
+
 .container {
   inline-size: min(1240px, 100% - 2.5rem);
   margin-inline: auto;
@@ -621,7 +626,7 @@ img {
   inline-size: 100%;
   block-size: 100%;
   object-fit: cover;
-  object-position: center 25%;
+  object-position: var(--pos, 50% 20%);
   transition: transform 0.4s ease;
 }
 
@@ -899,62 +904,73 @@ img {
   color: var(--gold-pixer-light);
 }
 
-.photo-masonry-grid {
-  columns: 3 280px;
-  column-gap: 1.15rem;
+/* GRILLA HEGEMÓNICA UNIFORME (TAMAÑOS 100% IGUALES Y ALTA DEFINICIÓN) */
+.photo-masonry-grid,
+.photo-uniform-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.15rem;
+}
+
+@media (max-width: 960px) {
+  .photo-masonry-grid,
+  .photo-uniform-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .photo-masonry-grid,
+  .photo-uniform-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .photo-card {
-  break-inside: avoid;
-  margin: 0 0 1.15rem;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
   background-color: var(--bg-carbon);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: var(--radius-sm);
   overflow: clip;
-}
-
-@supports (grid-template-rows: masonry) {
-  .photo-masonry-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    grid-template-rows: masonry;
-    gap: 1.15rem;
-    columns: unset;
-  }
-
-  .photo-card {
-    margin: 0;
-  }
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.42);
 }
 
 .photo-card__trigger {
   display: block;
   inline-size: 100%;
+  aspect-ratio: 4 / 3;
   padding: 0;
   border: none;
-  background: transparent;
+  background-color: #0d0d0f;
   cursor: zoom-in;
   overflow: clip;
 }
 
 .photo-card__trigger img {
   inline-size: 100%;
-  block-size: auto;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: var(--pos, 50% 22%);
   transition: transform 0.35s ease;
 }
 
 .photo-card__trigger:hover img,
 .photo-card__trigger:focus-visible img {
-  transform: scale(1.03);
+  transform: scale(1.04);
 }
 
 .photo-card figcaption {
-  padding: 0.75rem 0.95rem;
-  font-size: 0.86rem;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding: 0.7rem 0.95rem;
+  font-size: 0.85rem;
   font-weight: 600;
   color: var(--text-white);
   background-color: var(--bg-obsidian);
-  border-block-start: 1px solid rgba(255, 255, 255, 0.07);
+  border-block-start: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 /* ACORDEÓN NATIVO <details> PARA LAS 3 FAQs POR MÓDULO */
