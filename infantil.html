@@ -15,27 +15,40 @@
   <script type="module" src="app.js"></script>
 </head>
 <body>
-  <!-- BARRA SUPERIOR PROMOCIONAL UNIFICADA -->
+
+  <!-- BARRA SUPERIOR DE PROMOS VIGENTES (1 SOLA LÍNEA COMPACTA) -->
   <aside class="promo-topbar" aria-label="Promos vigentes">
-    <div class="container promo-topbar__viewport">
-      <div class="promo-topbar__inner promo-topbar__marquee">
-        <span class="promo-badge">PROMOS VIGENTES</span>
-        <p class="promo-topbar__text">
-          💳 <strong>HASTA 6 CUOTAS</strong> <span class="promo-sep">•</span>
-          🔒 <strong>CONGELAMOS PRECIO 7 MESES</strong> <span class="promo-sep">•</span>
-          🔥 <strong>MEJORAMOS CUALQUIER PRESUPUESTO</strong> <span class="promo-sep">•</span>
-          📸 <strong>FOTOGRAFÍA Y VIDEO PARA EVENTOS</strong>
-        </p>
-        <a href="#mejoramos-presupuesto" class="promo-topbar__cta">Ver beneficio →</a>
+    <div class="promo-topbar__viewport">
+      <div class="promo-topbar__track">
+        <div class="promo-topbar__group">
+          <span class="promo-badge">PROMOS VIGENTES</span>
+          <p class="promo-topbar__text">
+            💳 <strong>HASTA 6 CUOTAS</strong> <span class="promo-sep">•</span>
+            🔒 <strong>CONGELAMOS PRECIO 7 MESES</strong> <span class="promo-sep">•</span>
+            🔥 <strong>MEJORAMOS CUALQUIER PRESUPUESTO</strong> <span class="promo-sep">•</span>
+            📸 <strong>FOTOGRAFÍA Y VIDEO PARA EVENTOS</strong>
+          </p>
+          <a href="#mejoramos-presupuesto" class="promo-topbar__cta">Ver beneficio →</a>
+        </div>
+        <div class="promo-topbar__group promo-topbar__clone" aria-hidden="true">
+          <span class="promo-badge">PROMOS VIGENTES</span>
+          <p class="promo-topbar__text">
+            💳 <strong>HASTA 6 CUOTAS</strong> <span class="promo-sep">•</span>
+            🔒 <strong>CONGELAMOS PRECIO 7 MESES</strong> <span class="promo-sep">•</span>
+            🔥 <strong>MEJORAMOS CUALQUIER PRESUPUESTO</strong> <span class="promo-sep">•</span>
+            📸 <strong>FOTOGRAFÍA Y VIDEO PARA EVENTOS</strong>
+          </p>
+          <a href="#mejoramos-presupuesto" class="promo-topbar__cta" tabindex="-1">Ver beneficio →</a>
+        </div>
       </div>
     </div>
   </aside>
 
-  <!-- HEADER HORIZONTAL -->
+  <!-- HEADER HORIZONTAL SIN DESBORDES -->
   <header class="site-header is-wide">
     <div class="container site-header__inner">
       <a href="index.html" class="brand-link" aria-label="PIXER Producciones - Volver al Inicio">
-        <img src="assets/brand/logo_alt.png" alt="PIXER Producciones" class="brand-logo-nav" width="180" height="58">
+        <img src="assets/brand/logo_nav.png" alt="PIXER Producciones" class="brand-logo-nav" width="584" height="238">
       </a>
       <nav class="main-nav" aria-label="Navegación principal">
         <button
@@ -49,92 +62,49 @@
           <span>Menú</span>
         </button>
         <ul id="site-menu" class="main-nav__list">
-          <li><a href="index.html#quienes-somos">Quiénes Somos</a></li>
-          <li><a href="index.html#portfolio-categorias">Portfolio y Servicios</a></li>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="index.html#portfolio-categorias" aria-current="page">Portfolio y Servicios</a></li>
           <li><a href="index.html#proceso-trabajo">Cómo Trabajamos</a></li>
           <li><a href="index.html#combos">Combos</a></li>
           <li><a href="#mejoramos-presupuesto" class="nav-highlight">Mejoramos Presupuestos</a></li>
         </ul>
       </nav>
       <div class="site-header__actions">
-        <button type="button" class="btn btn--ghost-yellow js-open-meeting-modal" data-context="Header">
+        <button type="button" class="btn btn--ghost-yellow js-open-meeting-modal" data-context="Infantil / Cumpleaños">
           Agendar llamada
         </button>
-        <button type="button" class="btn btn--yellow js-open-wa-widget" data-wa-preset="Hola, necesito asesoramiento para un evento">
-          Cotizar por WhatsApp
+        <button type="button" class="btn btn--yellow js-open-wa-widget" data-wa-preset="Hola, necesito asesoramiento para un Cumpleaños Infantil">
+          <span><span class="hide-xs">Cotizar por </span>WhatsApp</span>
         </button>
       </div>
     </div>
   </header>
 
   <main>
-    <!-- HERO EXCLUSIVO INFANTIL -->
-    <section class="hero-section" aria-labelledby="hero-infantil-title">
-      <div class="container hero-grid">
-        <div class="hero-content">
-          <div class="hero-badges">
-            <span class="pill pill--yellow">🎈 Cumpleaños Infantiles y Primer Añito</span>
-            <span class="pill pill--gold">★★★★★ 5.0 Calidad Garantizada</span>
+    <!-- CABECERA COMPACTA DEL SERVICIO (DEJA LAS FOTOS VISIBLES EN PRIMERA PANTALLA) -->
+    <section class="niche-header-section" aria-labelledby="niche-page-title">
+      <div class="container">
+        <a href="index.html#portfolio-categorias" class="niche-breadcrumb">← Volver a Portfolio y Servicios</a>
+        <div class="niche-header-box">
+          <div class="niche-header-copy">
+            <span class="pill pill--gold">🎈 Primer Añito, Cumpleaños y Sesiones</span>
+            <h1 id="niche-page-title" class="niche-title">Fotografía <span class="text-yellow">Infantil y Cumpleaños</span></h1>
+            <p class="niche-subtitle">Cobertura cálida y espontánea de juegos, ambientación, abrazos familiares y el momento de la torta para que solo te dediques a disfrutar.</p>
           </div>
-
-          <div class="hero-logo-showcase">
-            <img src="assets/brand/logo_definitivo.png" alt="PIXER Producciones" class="hero-logo-img" width="240" height="160">
-          </div>
-
-          <h1 id="hero-infantil-title" class="hero-title">
-            Disfrutá cada instante del cumple <span class="text-yellow">sin estar detrás del celular</span> mientras guardamos cada sonrisa.
-          </h1>
-
-          <p class="hero-subtitle">
-            Cobertura fotográfica y audiovisual para Primer Añito y Cumpleaños Infantiles. Capturamos sus juegos, expresiones espontáneas y todos los detalles de la ambientación.
-          </p>
-
-          <div class="price-match-banner">
-            <div class="price-match-banner__icon" aria-hidden="true">⚡</div>
-            <div class="price-match-banner__body">
-              <strong>HASTA 6 CUOTAS • CONGELAMOS PRECIO 7 MESES • MEJORAMOS CUALQUIER PRESUPUESTO</strong>
-              <p>¿Ya consultaste con otro fotógrafo? Envianos tu presupuesto por WhatsApp y mejoramos cualquier presupuesto en todos nuestros servicios.</p>
-            </div>
-          </div>
-
-          <div class="hero-ctas">
-            <button type="button" class="btn btn--yellow btn--lg js-open-wa-widget" data-wa-preset="Hola! Quiero cotizar la cobertura de un Cumpleaños Infantil.">
-              <span aria-hidden="true">💬</span> Quiero cotizar Cumple Infantil
+          <div class="niche-header-actions">
+            <button type="button" class="btn btn--yellow js-open-wa-widget" data-wa-preset="Hola, necesito asesoramiento para un Cumpleaños Infantil">
+              💬 Consultar asesoramiento
             </button>
-            <button type="button" class="btn btn--outline-white btn--lg js-open-meeting-modal" data-context="Infantil / Cumpleaños">
-              <span aria-hidden="true">📅</span> Agendar reunión o llamada (10 min)
+            <button type="button" class="btn btn--outline-white js-open-meeting-modal" data-context="Infantil / Cumpleaños">
+              📅 Agendar llamada
             </button>
-          </div>
-
-          <ul class="hero-trust-list">
-            <li><strong>Hasta 6 cuotas</strong> y congelamos precio por 7 meses</li>
-            <li><strong>Registro espontáneo</strong> a través del juego</li>
-            <li><strong>Ambientación, torta y mesa dulce</strong> al detalle</li>
-            <li><strong>Galería privada en Google Drive</strong> para toda la familia</li>
-          </ul>
-        </div>
-
-        <div class="hero-visual">
-          <div class="hero-photo-frame">
-            <img
-              src="assets/portfolio/infantil_elegida_2.jpg"
-              alt="Abrazo familiar feliz en cumpleaños infantil"
-              width="1920"
-              height="1431"
-              fetchpriority="high"
-              class="hero-lcp-img"
-            >
-            <div class="hero-photo-caption">
-              <span class="caption-tag">PRIMER AÑITO • CUMPLEAÑOS • FAMILIA</span>
-              <p>Gestos genuinos, abrazos con los abuelos y recuerdos para toda la vida.</p>
-            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- GALERÍA UNIFORME DE 12 FOTOS PRIMERO -->
-    <section id="cobertura-infantil" class="portfolio-section">
+    <!-- GALERÍA SELECCIONADA EN PRIMERA VISTA + COBERTURA -->
+    <section id="cobertura-infantil" class="portfolio-section portfolio-section--niche">
       <div class="container">
         <div id="galeria-infantil" class="curated-gallery-block">
           <div class="curated-gallery-header">
@@ -254,7 +224,8 @@
       </div>
     </section>
 
-    <!-- 3 PREGUNTAS FRECUENTES REALES -->
+
+    <!-- 3 PREGUNTAS FRECUENTES REALES CON RESPUESTAS VISIBLES -->
     <section id="faq-infantil-section" class="process-section">
       <div class="container">
         <div class="section-header">
@@ -277,7 +248,8 @@
         </div>
       </div>
     </section>
-    <!-- CIERRE MEJORAMOS CUALQUIER PRESUPUESTO -->
+
+    <!-- CIERRE PROMOS VIGENTES Y ENLACE DIRECTO A WHATSAPP -->
     <section id="mejoramos-presupuesto" class="price-match-section">
       <div class="container">
         <div class="price-match-box">
@@ -301,12 +273,50 @@
     </section>
   </main>
 
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div class="site-footer__brand">
+        <img src="assets/brand/logo_nav.png" alt="PIXER Producciones" class="site-footer__logo" width="584" height="238" loading="lazy">
+        <p>Fotografía y video para eventos y sesiones profesionales. Estética de alta definición, calidez humana y compromiso en cada entrega.</p>
+      </div>
+      <div class="site-footer__links">
+        <h4>Portfolio y Servicios</h4>
+        <ul>
+          <li><a href="15-anos.html">15 Años</a></li>
+          <li><a href="bodas.html">Bodas y Casamientos</a></li>
+          <li><a href="egresados.html">Egresos y Recibidas</a></li>
+          <li><a href="modelaje.html">Modelaje y Books</a></li>
+          <li><a href="infantil.html">Infantil y Cumpleaños</a></li>
+          <li><a href="bautismos.html">Bautismos y Comunión</a></li>
+          <li class="is-staged-hidden" hidden><a href="fotografia-deportiva.html">Fotografía Deportiva</a></li>
+        </ul>
+      </div>
+      <div class="site-footer__contact">
+        <h4>Contacto Directo</h4>
+        <p>💳 Promos Vigentes: Hasta 6 cuotas • Congelamos precio 7 meses • Mejoramos cualquier presupuesto.</p>
+        <p>📞 WhatsApp y Llamadas: <a href="tel:+5493512712104" class="text-yellow"><strong>+54 9 3512 71-2104</strong></a></p>
+        <a
+          href="https://wa.me/5493512712104?text=Hola%2C%20necesito%20asesoramiento%20para%20un%20evento"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn--yellow"
+        >
+          💬 WhatsApp +54 9 3512 71-2104
+        </a>
+      </div>
+    </div>
+    <div class="container site-footer__bottom">
+      <p>© 2026 PIXER Producciones • Fotografía y video para eventos • Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
   <!-- MINI FORMULARIO DE WHATSAPP ESTILO PERFIL REAL -->
   <aside class="wa-floating" aria-label="Chat directo de WhatsApp">
     <div class="wa-mini-card" id="wa-interactive-panel">
       <header class="wa-mini-card__header">
         <div class="wa-mini-card__agent">
-          <img src="assets/brand/favicon.png" alt="Logo Pixer" class="wa-profile-avatar" width="36" height="36">
+          <img src="assets/brand/favicon.png" alt="Logo Pixer" class="wa-profile-avatar" width="34" height="34">
           <div>
             <strong>Pixer</strong>
             <span>Fotografía y video para eventos</span>
@@ -327,13 +337,12 @@
     </div>
 
     <button type="button" class="wa-fab" id="wa-fab-toggle" aria-expanded="true" aria-controls="wa-interactive-panel">
-      <img src="assets/brand/favicon.png" alt="" class="wa-fab__avatar" width="30" height="30">
+      <img src="assets/brand/favicon.png" alt="" class="wa-fab__avatar" width="28" height="28">
       <span class="wa-fab__dot" aria-hidden="true"></span>
       <span class="wa-fab__label">Pixer • WhatsApp</span>
     </button>
   </aside>
 
-  <!-- MODAL REUNIÓN Y LIGHTBOX -->
   <dialog id="meeting-dialog" class="native-modal" closedby="any" aria-labelledby="meeting-dialog-title">
     <div class="native-modal__inner">
       <header class="native-modal__header">
