@@ -211,3 +211,128 @@ for (const dlg of [meetingDialog, lightboxDialog]) {
     }
   });
 }
+
+/* ==========================================================================
+   6. META PIXEL — TRACKING POR NICHO, PERSISTENCIA UTM Y CONVERSIONES
+   ========================================================================== */
+(function initPixerMetaTracking() {
+  const track = (eventName, params = {}, isCustom = false) => {
+    if (typeof window.fbq !== 'function') return;
+    window.fbq(isCustom ? 'trackCustom' : 'track', eventName, params);
+  };
+
+  // 1. Capturar y persistir UTMs en la sesión para no perder atribución entre páginas
+  const utmKeys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'];
+  const currentParams = new URLSearchParams(window.location.search);
+  let storedUtms = {};
+  try {
+    storedUtms = JSON.parse(sessionStorage.getItem('pixer_utms') || '{}');
+  } catch {
+    storedUtms = {};
+  }
+  let utmUpdated = false;
+
+  for (const key of utmKeys) {
+    const val = currentParams.get(key);
+    if (val) {
+      storedUtms[key] = val;
+      utmUpdated = true;
+    }
+  }
+  if (utmUpdated) {
+    try {
+      sessionStorage.setItem('pixer_utms', JSON.stringify(storedUtms));
+    } catch {
+      // Ignorar si sessionStorage no está disponible
+    }
+  }
+
+  // 2. Detectar el nicho actual según la URL
+  const path = window.location.pathname.toLowerCase();
+  const nicheRegistry = [
+    { match: 'bodas.html', id: 'pixer-bodas', category: 'Bodas', name: 'Fotografía y Video de Bodas' },
+    { match: '15-anos.html', id: 'pixer-15-anos', category: '15 Años', name: 'Fotografía y Video de 15 Años' },
+    { match: 'egresados.html', id: 'pixer-egresados', category: 'Egresos y Recibidas', name: 'Egresos y Recibidas' },
+    { match: 'modelaje.html', id: 'pixer-modelaje', category: 'Modelaje y Books', name: 'Modelaje y Books' },
+    { match: 'infantil.html', id: 'pixer-infantil', category: 'Infantil', name: 'Infantil y Cumpleaños' },
+    { match: 'bautismos.html', id: 'pixer-bautismos', category: 'Bautismos y Comunión', name: 'Bautismos y Comunión' },
+    { match: 'fotografia-deportiva.html', id: 'pixer-deportiva', category: 'Fotografía Deportiva', name: 'Fotografía Deportiva' }
+  ];
+
+  const activeNiche = nicheRegistry.find((item) => path.includes(item.match)) || {
+    id: 'pixer-home',
+    category: 'General',
+    name: 'PIXER Producciones Inicio'
+  };
+
+  // 3. Disparar ViewContent automático en las páginas exclusivas de nicho
+  if (activeNiche.id !== 'pixer-home') {
+    track('ViewContent', {
+      content_ids: [activeNiche.id],
+      content_name: activeNiche.name,
+      content_category: activeNiche.category,
+      content_type: 'product_group',
+      ...storedUtms
+    });
+  }
+
+  // 4. Evento Contact al enviar el mini-formulario de WhatsApp (#wa-mini-form)
+  const waFormEl = document.getElementById('wa-mini-form');
+  const waInputEl = document.getElementById('wa-custom-input');
+  waFormEl?.addEventListener('submit', () => {
+    const presetText = (waInputEl?.value || '').slice(0, 120);
+    track('Contact', {
+      content_category: activeNiche.category,
+      contact_channel: 'whatsapp_widget_form',
+      message_preview: presetText,
+      ...storedUtms
+    });
+  });
+
+  // 5. Evento Contact en enlaces directos wa.me y llamadas tel:
+  for (const link of document.querySelectorAll('a[href*="wa.me/"], a[href^="tel:"]')) {
+    link.addEventListener('click', () => {
+      const isTel = link.getAttribute('href')?.startsWith('tel:');
+      track('Contact', {
+        content_category: activeNiche.category,
+        contact_channel: isTel ? 'phone_call' : 'whatsapp_direct_link',
+        ...storedUtms
+      });
+    });
+  }
+
+  // 6. Eventos Schedule + Contact al confirmar llamada de 10 minutos (#meeting-form)
+  const meetingFormEl = document.getElementById('meeting-form');
+  meetingFormEl?.addEventListener('submit', () => {
+    const fd = new FormData(meetingFormEl);
+    const selectedService = String(fd.get('eventType') || activeNiche.category);
+    const modality = String(fd.get('pref') || 'Llamada por WhatsApp');
+    track('Schedule', {
+      content_category: selectedService,
+      preferred_modality: modality,
+      ...storedUtms
+    });
+    track('Contact', {
+      content_category: selectedService,
+      contact_channel: 'meeting_10min_whatsapp',
+      ...storedUtms
+    });
+  });
+
+  // 7. Evento personalizado GalleryHighIntent (3+ fotos vistas en Lightbox)
+  let viewedPhotosCount = 0;
+  let highIntentFired = false;
+  for (const trigger of document.querySelectorAll('.js-open-lightbox')) {
+    trigger.addEventListener('click', () => {
+      viewedPhotosCount += 1;
+      if (!highIntentFired && viewedPhotosCount >= 3) {
+        highIntentFired = true;
+        track('GalleryHighIntent', {
+          content_category: activeNiche.category,
+          photos_viewed: viewedPhotosCount,
+          ...storedUtms
+        }, true);
+      }
+    });
+  }
+})();
