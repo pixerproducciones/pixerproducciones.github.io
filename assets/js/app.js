@@ -7,9 +7,9 @@ if (!Object.hasOwn(HTMLElement.prototype, 'popover')) {
 }
 
 const PIXER_CONFIG = {
-  whatsappNumber: '5493512712104',
-  phoneDisplay: '+54 9 3512 71-2104',
-  phoneTel: '+5493512712104'
+  whatsappNumber: '5493516821985',
+  phoneDisplay: '+54 9 351 682-1985',
+  phoneTel: '+5493516821985'
 };
 
 function buildWhatsAppUrl(message) {
